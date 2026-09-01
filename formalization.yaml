@@ -1,11 +1,11 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
 version: "v0.4"
-# Review status: self-assessed by the author, with an in-house
-# adversarial scoping pass (source extraction, prior-art sweep, kernel
-# re-verification of the proof modules, adversarial judge) applied
-# before the comparison surface was written (see the review block
-# below). A four-lens audit of this surface is scheduled and is not
-# claimed here.
+# Review status: self-assessed by the author. An automated review pass
+# (AI-assisted, under the author's direction) preceded the comparison
+# surface, and a four-part audit of the surface (mathematical fidelity,
+# kernel integrity, metadata and citations, repository prose) was
+# performed on 2026-09-01 and its findings resolved; see the review
+# block below.
 
 project:
   name: "Salem's theorem: every Pisot number is a two-sided limit of Salem numbers"
@@ -13,70 +13,91 @@ project:
     Kernel-checked Salem's theorem — every Pisot number is a limit point
     of Salem numbers from both sides (R. Salem, Algebraic Numbers and
     Fourier Analysis, D. C. Heath, 1963, Ch. III, Theorem IV, p. 30;
-    origin R. Salem, Duke Math. J. 12 (1945), Section 6) — with both of
-    Salem's constructions. Three compared statements carry the surface.
-    (1) salem_theorem — the theorem for Pisot numbers: a real algebraic
-    integer alpha > 1 every other complex root of whose minimal
-    polynomial has modulus < 1 (spelled as 1 < alpha, IsIntegral Z
-    alpha, and every z in (minpoly Q alpha).aroots C other than alpha
-    has norm < 1 — the spelling of the Pisot predicate in
+    origin R. Salem, Duke Math. J. 12 (1945)) — with both of Salem's
+    constructions, each stated as a construction. Three compared
+    statements carry the surface. (1) salem_theorem — the theorem for
+    Pisot numbers: a real algebraic integer alpha > 1 every other
+    complex root of whose minimal polynomial has modulus < 1 (spelled
+    as 1 < alpha, IsIntegral Z alpha, and every z in
+    (minpoly Q alpha).aroots C other than alpha has norm < 1 — the
+    spelling of the Pisot predicate in
     google-deepmind/formal-conjectures, inlined) has, for every
     eps > 0, a Salem number in (alpha - eps, alpha) and one in
     (alpha, alpha + eps). (2) salem_construction_two_sided — Salem's
-    main construction z^m P(z) ± z^p P(1/z) at its sharp classical
-    scope: stated for the pattern data of a monic integer polynomial P
-    (one real root alpha > 1, every other complex root strictly inside
-    the unit circle, conjugation-closed) under the nondegeneracy
-    P(1/alpha) != 0, the exact form of Salem's proviso that P and its
-    reciprocal "will not be identical" (Boyd, Math. Comp. 32 (1978),
-    p. 1252, eq. (26): "provided P is not a reciprocal quadratic"). (3)
-    salem_quadratic_unit — the excluded case, Salem's second
-    construction (1963, p. 31) for the reciprocal quadratic Pisot units
-    alpha^2 = r alpha - 1, r >= 3 an integer, via the Chebyshev family
-    in the pulled-back form (X^2 - rX + 1)(X^{2m} + 1) ± X^{m+1}. A
-    Salem number is spelled by Salem's definition of the class T (1963,
-    p. 26): a real algebraic integer tau > 1 all of whose other
-    conjugates lie in the closed unit disk, at least one on the unit
-    circle — with the clause that 1/tau is a conjugate stated
-    explicitly. Classically that clause and "degree at least 4" are
-    consequences (Salem 1963, Lemma 1; Smyth 2015, Lemma 1); the
-    equivalence is NOT formalized here, and the formal predicate is the
-    stronger conjunction, which is the CONCLUSION of every compared
+    main construction z^m P(z) ± z^p P(1/z) with its family root in
+    the conclusion: for the pattern data of a monic integer polynomial
+    P (one real root alpha > 1, every other complex root strictly
+    inside the unit circle, conjugation-closed) under the nondegeneracy
+    P(1/alpha) != 0 — the exact form of Boyd's proviso "provided P is
+    not a reciprocal quadratic" (Math. Comp. 32 (1978), p. 1252,
+    eq. (26)) and of the reason clause of Salem's, "so that Q and P
+    will not be identical" (Salem's stated hypothesis, "theta not a
+    quadratic unit", is stronger; fidelity (g)) — there is a sign
+    e = ±1, the sign of P(1/alpha), such that for every eps > 0 some
+    X^m P + e P.reverse with m >= 2 has a Salem root in
+    (alpha - eps, alpha) and some X^m P - e P.reverse with m >= 2 has a
+    Salem root in (alpha, alpha + eps); P.reverse is z^p P(1/z),
+    p = deg P. (3) salem_quadratic_unit — the excluded case, Salem's
+    second construction (1963, p. 31) with its family root in the
+    conclusion: for the reciprocal quadratic Pisot units
+    alpha^2 = r alpha - 1, r >= 3 an integer, and every eps > 0, some
+    (X^2 - rX + 1)(X^{2m} + 1) + X^{m+1} with m >= 1 has a Salem root
+    in (alpha - eps, alpha) and some (X^2 - rX + 1)(X^{2m} + 1) - X^{m+1}
+    with m >= 1 has a Salem root in (alpha, alpha + eps) — the
+    Chebyshev family (x - r) T_m(x) ∓ 1 pulled back through
+    x = y + 1/y. Statement (1) is the theorem; (2) and (3) each carry
+    their construction and neither follows from (1), their conclusions
+    naming a root of a specific polynomial; Boyd's "for all
+    sufficiently large m" is NOT stated — (2) and (3) assert, per eps,
+    the existence of some index m. A Salem number is spelled by Salem's
+    definition of the class T (1963, p. 26): a real algebraic integer
+    tau > 1 all of whose other conjugates lie in the closed unit disk,
+    at least one on the unit circle — with the clause that 1/tau is a
+    conjugate stated explicitly. Classically that clause and "degree at
+    least 4" are consequences (Salem 1963, p. 26; Smyth 2015, Lemma 1);
+    the equivalence is NOT formalized here, and the formal predicate is
+    the stronger conjunction, which is the CONCLUSION of every compared
     statement — nothing is assumed of it. THE ROUTE: (1) is transported
     from a pattern-form theorem in the proof modules
     (salem_theorem_full), stated for any monic integer polynomial with
-    the pattern data — strictly more general than the classical
-    statement (X^k times a minimal polynomial has the pattern) — through
-    the bridge that the minimal polynomial over Z of a Pisot number
-    carries the pattern data (the Gauss step: the minimal polynomial
-    over Q is the rational image of the one over Z, since Z is
-    integrally closed; separability of the irreducible minimal
-    polynomial in characteristic zero; conjugation-invariance of
-    integer coefficients). The pattern-form theorem splits on
-    P(1/alpha) = 0: the nonzero branch is (2); the zero branch reduces
-    to (3) by a supporting lemma (reciprocal_quadratic_of_inv_root: a
-    pattern polynomial vanishing at 1/alpha forces alpha^2 = r alpha - 1
-    with r >= 3 — the elementary "reciprocal Pisot implies quadratic",
-    McKee–Smyth 2012, Lemma 6.2). The book runs Case 1 under the proviso
+    the pattern data — a larger index set than the Pisot numbers (X^k
+    times a minimal polynomial has the pattern) but equivalent in
+    content, since the large root of any pattern polynomial is itself a
+    Pisot number — through the bridge that the minimal polynomial over
+    Z of a Pisot number carries the pattern data (the Gauss step: the
+    minimal polynomial over Q is the rational image of the one over Z,
+    since Z is integrally closed; separability of the irreducible
+    minimal polynomial in characteristic zero; conjugation-invariance
+    of integer coefficients). The pattern-form theorem splits on
+    P(1/alpha) = 0: the nonzero branch is the assembly
+    PdtSalemEndgame.salem_two_sided; the zero branch reduces to
+    PdtSalemQuadUnit.salem_two_sided_quad_unit by a supporting lemma
+    (reciprocal_quadratic_of_inv_root: a pattern polynomial vanishing
+    at 1/alpha forces alpha^2 = r alpha - 1 with r >= 3 — the
+    elementary "reciprocal Pisot implies quadratic", McKee–Smyth 2012,
+    Lemma 6.2). Those two assemblies discard the index and the family;
+    (2) and (3) are the same assemblies re-run in the bridge module
+    SalemPisot with both kept. The book runs Case 1 under the proviso
     and handles the quadratic units in Case 2; the kernel unifies both
     cases in a single statement with no nondegeneracy hypothesis — a
     presentational unification of Salem's own two cases, not a
     mathematical strengthening of the theorem, which has no gap. The
-    proofs use no argument principle: the circle counts (m + p - 2
-    unimodular roots for the plus family z^m P + z^p P(1/z) with
-    p = deg P, m + p - 3 plus the root z = 1 for the minus family, 2m
-    for the quadratic-unit family) are intermediate-value arguments on
-    explicit real phases; the trichotomy (every root unimodular or in
-    {tau, 1/tau}) is a multiset squeeze against the degree; Salem-ness
-    is an arithmetic certificate (the minimal polynomial divides the
-    family; the Gauss step excludes degrees 1 and 2 and forces 1/tau a
-    conjugate), with the integer degeneracies tau in Z and
-    tau + 1/tau in Z discharged by finiteness along the ladders, or
-    directly for the quadratic-unit family. NOT formalized: the
-    equivalence of the Salem-number definitions (above); Boyd's
-    converse (Boyd 1977: every Salem number arises from the
-    construction); Salem 1944 (the Pisot numbers form a closed set); any
-    rate of approach. As of the 2026-09-01 sweep (Mathlib at the pin and
+    proofs use no argument principle and no Rouché theorem: the circle
+    counts (m + p - 2 unimodular roots for the plus family
+    z^m P + z^p P(1/z) with p = deg P, m + p - 3 plus the root z = 1
+    for the minus family, 2m for the quadratic-unit family) are
+    intermediate-value arguments on explicit real phases; the
+    trichotomy (every root unimodular or in {tau, 1/tau}) is a multiset
+    squeeze against the degree; Salem-ness is an arithmetic certificate
+    (the minimal polynomial divides the family; the Gauss step excludes
+    degrees 1 and 2 and forces 1/tau a conjugate), with the integer
+    degeneracies tau in Z and tau + 1/tau in Z discharged by finiteness
+    along the ladders, or directly for the quadratic-unit family. NOT
+    formalized: the equivalence of the Salem-number definitions
+    (above); Boyd's converse (Boyd 1977: every Salem number arises from
+    the construction); Salem 1944 (the Pisot numbers form a closed
+    set); any rate of approach; Boyd's "for all sufficiently large m".
+    As of the 2026-09-01 sweep (Mathlib at the pin and
     at master, Loogle, the Isabelle AFP at title/abstract/filename
     level, Coq, HOL Light, Metamath, arXiv; GitHub native code search
     and Mizar not run) the entry is not aware of a prior formalization
@@ -100,7 +121,7 @@ sources:
   - title: "Algebraic Numbers and Fourier Analysis"
     authors:
       - "Raphaël Salem"
-    id: "Heath Mathematical Monographs, D. C. Heath and Company, Boston, 1963, x+68 pp. (reprinted Wadsworth, Belmont, 1983); Ch. III, Theorem IV, p. 30, proof pp. 30-31; Lemma 1, p. 26"
+    id: "Heath Mathematical Monographs, D. C. Heath and Company, Boston, 1963, x+68 pp. (reprinted Wadsworth, Belmont, 1983); Ch. III, Theorem IV, p. 30, proof pp. 30-31; the definition of the class T and its reciprocity consequence, p. 26 (cited by page; numbered Lemma 1 in Smyth 2015)"
     # zbMATH-verified 2026-09-01 (this entry): zbMATH document 3204804,
     # title "Algebraic numbers and Fourier analysis", year 1963; the
     # record URL below returns HTTP 200. No DOI exists for the
@@ -121,11 +142,12 @@ sources:
       circle count of the roots of R_m and the other side via
       (z^m P - Q)/(z - 1). Case 2 (p. 31): for the quadratic units, the
       Chebyshev family (x - r) T_m(x) ± 1 with x = y + 1/y. Compared
-      statement (1) is Theorem IV for Pisot numbers; (2) is Case 1 at
-      its sharp scope (the proviso as the hypothesis P(1/alpha) != 0);
-      (3) is Case 2 in the pulled-back polynomial form. Lemma 1
-      (p. 26) — the closed-disk definition of the class T implies
-      reciprocity and degree at least 4 — is cited for the Salem-number
+      statement (1) is Theorem IV for Pisot numbers; (2) is Case 1 as a
+      construction (the proviso as the hypothesis P(1/alpha) != 0, the
+      family root in the conclusion); (3) is Case 2 as a construction
+      in the pulled-back polynomial form. The p. 26 consequence of the
+      closed-disk definition of the class T — reciprocity and degree at
+      least 4 (Smyth 2015, Lemma 1) — is cited for the Salem-number
       spelling and is NOT formalized. The attribution is to the 1963
       monograph for the statement "Theorem IV" and to Salem 1945 for
       the origin; "Theorem IV" is never attached to the 1945 paper.
@@ -134,7 +156,7 @@ sources:
   - title: "Power series with integral coefficients"
     authors:
       - "Raphaël Salem"
-    id: "Duke Mathematical Journal 12 (1945), no. 1, 153-172, Section 6"
+    id: "Duke Mathematical Journal 12 (1945), no. 1, 153-172"
     # Crossref-verified 2026-09-01 (this entry): DOI
     # 10.1215/S0012-7094-45-01213-0 — author Salem, Duke Math. J.
     # volume 12, issue 1, pages 153-172; the DOI resolves (302 to
@@ -144,14 +166,16 @@ sources:
     relationship: "formalizes"
     note: >-
       THE ORIGIN. Salem numbers are first defined and studied here
-      (Smyth 2015 cites "[100, Section 6]" for the definition), and the
-      construction z^m P(z) ± z^k P(1/z) with its two-sided-limit
-      consequence is credited to this paper by Boyd 1978 (eq. (26),
-      "Salem [13] showed") and by Smyth 2015 (Section 3.1). Cited for
-      provenance: the paper is paywalled and its internal numbering was
-      not verified by the author, so the statement formalized is quoted
-      from the 1963 monograph and no theorem number of this paper is
-      cited.
+      (Smyth 2015 cites "[100, Section 6]" for the definition; that is
+      the only section number of this paper sighted, and it is cited
+      for the definition only), and the construction
+      z^m P(z) ± z^p P(1/z) with its two-sided-limit consequence is
+      credited to this paper by Boyd 1978 (eq. (26), "Salem [13]
+      showed") and by Smyth 2015 (Section 3.1). Cited for provenance:
+      the paper is paywalled and its internal numbering was not
+      verified by the author, so the statement formalized is quoted
+      from the 1963 monograph and no theorem or section number of this
+      paper is cited for the theorem or the construction.
     license: "unknown"
     author_endorsement: "n/a"
   - title: "Pisot and Salem numbers in intervals of the real line"
@@ -168,16 +192,20 @@ sources:
     note: >-
       The printed form of the main construction with its proviso
       (p. 1252, eq. (26)): for P the minimal polynomial of a Pisot
-      number of degree k, the equation z^m P(z) + eps z^k P(1/z) = 0,
-      eps = ±1, has a root > 1 which is a Salem number for all
-      sufficiently large m, "provided P is not a reciprocal quadratic"
-      — credited there to Salem 1945. Compared statement (2) is this
-      statement at its sharp scope, with the proviso in the form
-      P(1/alpha) != 0 (the kernel identity Q(alpha) = alpha^p P(1/alpha)
-      routes the sign); the "all sufficiently large m" clause lives in
-      the proof modules as the ladders (below, PdtPisotLadder; above,
-      the sInf mirror in PdtSalemEndgame), the compared statements
-      asserting the per-epsilon existence. Also cited for its
+      number of degree k (this entry writes p for the degree), the
+      equation z^m P(z) + eps z^k P(1/z) = 0, eps = ±1, has a root > 1
+      which is a Salem number for all sufficiently large m, "provided P
+      is not a reciprocal quadratic" — credited there to Salem 1945.
+      Compared statement (2) is this construction with the proviso in
+      the form P(1/alpha) != 0 and the family root in the conclusion:
+      with e the sign of P(1/alpha) (the kernel identity
+      Q(alpha) = alpha^p P(1/alpha) routes the sign), for every eps > 0
+      some m >= 2 gives a Salem root of X^m P + e P.reverse below alpha
+      and some m >= 2 a Salem root of X^m P - e P.reverse above. Boyd's
+      "for all sufficiently large m" is NOT stated: it lives in the
+      proof modules as the ladders (below, PdtPisotLadder; above, the
+      sInf mirror in PdtSalemEndgame), and the compared statement
+      asserts, per epsilon, the existence of some m. Also cited for its
       introduction's statement of the open closure conjectures on
       S union T (not addressed here).
     license: "unknown"
@@ -201,7 +229,7 @@ sources:
       reciprocal; this occurs only for certain P of degree 2" — the
       source for the placement of "Theorem IV" in the 1963 book, for
       the two-sidedness, and for the degree-2 exception that compared
-      statement (3) closes. Lemma 1 (with Salem 1963, Lemma 1): the
+      statement (3) closes. Lemma 1 (Salem 1963, p. 26): the
       closed-disk definition of a Salem number implies reciprocity and
       degree at least 4 — cited for the Salem-number spelling, NOT
       formalized. Also the attribution of Boyd's converse (Boyd 1977,
@@ -215,11 +243,13 @@ sources:
       - "Marthe Grandet-Hugot"
       - "Martine Pathiaux-Delefosse"
       - "Jean-Pierre Schreiber"
-    id: "Birkhäuser, Basel, 1992, ix+291 pp.; Chapter 6, Limit Points of Pisot and Salem Sets, pp. 101-117"
+    id: "Birkhäuser, Basel, 1992, xiv+291 pp.; Chapter 6, Limit Points of Pisot and Salem Sets, pp. 101-117"
     # Crossref-verified 2026-09-01 (this entry): book DOI
     # 10.1007/978-3-0348-8632-1 (Crossref type book, Birkhäuser Basel,
     # five authors; Chapter 6 DOI ..._6, pp. 101-117); the DOI resolves
-    # (302 to Springer). The interior of the book was NOT sighted by
+    # (302 to Springer). The collation xiv+291 is taken from
+    # Guichard–Verger-Gaugry 2015, ref. [3] ("xiv+291 pages"); Crossref
+    # carries no collation. The interior of the book was NOT sighted by
     # the author; its Theorem 6.4.1 is pinned only through the
     # Guichard–Verger-Gaugry 2015 pointer below.
     type: "book"
@@ -305,7 +335,11 @@ sources:
     note: >-
       The pointer through which Bertin et al. 1992, Theorem 6.4.1 (S is
       contained in the derived set of T) is cited (p. 770); no result of
-      this paper is formalized or used.
+      this paper is formalized or used. Used only for the Theorem 6.4.1
+      pointer: that page's own attribution of "Theorem IV" to Salem
+      1945 and its "p 237" for Boyd's conjecture are not adopted here
+      (Smyth 2015 and McKee–Smyth 2012 give p. 327 for the conjecture,
+      and "Theorem IV" is the 1963 monograph's numbering).
     license: "unknown"
     author_endorsement: "n/a"
   - title: "On the fractional parts of the powers of a number (I), (II), (III)"
@@ -325,15 +359,22 @@ sources:
       the conjecture (S closed) that Salem 1944 proved. Not formalized.
     license: "unknown"
     author_endorsement: "n/a"
-  - title: "Salem numbers of trace -2, and a conjecture of Boyd"
+  - title: "Salem numbers and Pisot numbers via interlacing"
     authors:
       - "James McKee"
       - "Christopher J. Smyth"
-    id: "Canadian Journal of Mathematics 64 (2012), 345-367; Lemma 6.2"
+    id: "Canadian Journal of Mathematics 64 (2012), no. 2, 345-367; Lemma 6.2"
     # Crossref-verified 2026-09-01 (this entry): DOI
-    # 10.4153/CJM-2011-051-2 — authors McKee and Smyth, Canad. J.
-    # Math. volume 64; the DOI resolves (302 to Cambridge). arXiv
-    # 1008.0731.
+    # 10.4153/CJM-2011-051-2 — title "Salem Numbers and Pisot Numbers
+    # via Interlacing", authors McKee and Smyth, Canad. J. Math. volume
+    # 64, issue 2, pages 345-367; the DOI resolves (302 to Cambridge).
+    # arXiv 1008.0731 (v2, 21 Dec 2010) carries the same title and
+    # journal reference. The numbering "Lemma 6.2" was verified in the
+    # arXiv v2 text, not in the published pagination; there the
+    # reciprocal-implies-quadratic fact appears as the parenthetical
+    # hypothesis "(and hence quadratic)" of Lemma 6.2 together with the
+    # sentence before it ("unless theta is a reciprocal quadratic Pisot
+    # number").
     type: "article"
     location: "https://doi.org/10.4153/CJM-2011-051-2"
     relationship: "background"
@@ -353,7 +394,7 @@ related_formalizations:
   - id: "https://github.com/leanprover-community/mathlib4 (Mathlib/FieldTheory/Minpoly/IsIntegrallyClosed.lean; Mathlib/FieldTheory/Separable.lean; Mathlib/Algebra/Polynomial/Splits.lean; Mathlib/Analysis/SpecialFunctions/Complex/Arg.lean; Mathlib/Topology/Order/IntermediateValue.lean)"
     relationship: "builds-on"
     note: >-
-      Honest accounting of what is consumed, at the pin fabf563a: the
+      An accounting of what is consumed, at the pin fabf563a: the
       minimal-polynomial API (minpoly.dvd, minpoly.irreducible, and the
       Gauss step minpoly.isIntegrallyClosed_eq_field_fractions'),
       separability and nodup roots in characteristic zero, the
@@ -383,10 +424,11 @@ related_formalizations:
     relationship: "other"
     note: >-
       This repository is the complete, self-contained proof development
-      for the compared statements: the proof modules (PdtPisotLadder,
-      PdtSalemCircle, PdtSalemArith, PdtSalemMinus, PdtSalemEndgame,
-      PdtSalemQuadUnit, SalemPisot) build here with the pinned
-      toolchain and import nothing but Mathlib and each other. The Pdt
+      for the compared statements: the six proof modules
+      (PdtPisotLadder, PdtSalemCircle, PdtSalemArith, PdtSalemMinus,
+      PdtSalemEndgame, PdtSalemQuadUnit) and the bridge module
+      SalemPisot build here with the pinned toolchain and import
+      nothing but Mathlib and each other. The Pdt
       file prefix and the PDT namespace are the naming conventions of
       the author's larger Lean development; no external module is
       imported and no result depends on anything outside this
@@ -397,35 +439,50 @@ status:
     Formalized, three compared theorems, hypotheses inline. (1)
     salem_theorem — Salem's theorem for Pisot numbers (Pisot
     hypothesis inline; Salem-number conclusion inline). (2)
-    salem_construction_two_sided — the main construction at its sharp
-    classical scope, pattern data plus P(1/alpha) != 0. (3)
-    salem_quadratic_unit — the reciprocal quadratic unit case,
-    alpha^2 = r alpha - 1, r >= 3. Supporting, in the proof modules and
-    not compared: the pattern-form theorem salem_theorem_full (no
-    nondegeneracy hypothesis; strictly more general than the classical
-    statement), the reduction lemma reciprocal_quadratic_of_inv_root,
-    the circle counts and trichotomies (the trichotomy carries the side
-    hypotheses 1 <= m and 3 <= m + p wherever it is stated), the
-    arithmetic certificates, the ladders, and the Pisot-number bridge
-    pattern_of_pisot. NOT formalized: the equivalence of the
+    salem_construction_two_sided — the main construction with its
+    family root: pattern data plus P(1/alpha) != 0, concluding a sign
+    e = ±1 (the sign of P(1/alpha)) and, per eps, a Salem root of some
+    X^m P + e P.reverse (m >= 2) below alpha and of some
+    X^m P - e P.reverse (m >= 2) above. (3) salem_quadratic_unit — the
+    reciprocal quadratic unit case with its family root:
+    alpha^2 = r alpha - 1, r >= 3, concluding, per eps, a Salem root of
+    some (X^2 - rX + 1)(X^{2m} + 1) + X^{m+1} (m >= 1) below alpha and
+    of some (X^2 - rX + 1)(X^{2m} + 1) - X^{m+1} (m >= 1) above.
+    Supporting, in the proof modules and the bridge module and not
+    compared: the pattern-form theorem salem_theorem_full (no
+    nondegeneracy hypothesis; stated over pattern polynomials,
+    equivalent in content to the Pisot-number form), the reduction
+    lemma reciprocal_quadratic_of_inv_root, the circle counts and
+    trichotomies (the trichotomy carries the side hypotheses 1 <= m and
+    3 <= m + p wherever it is stated), the arithmetic certificates, the
+    ladders, the module assemblies salem_two_sided and
+    salem_two_sided_quad_unit (which discard the index and the family),
+    the Pisot-number bridge pattern_of_pisot, and the root-keeping
+    halves exists_salem_below_root and exists_salem_above_root in
+    SalemPisot. NOT formalized: the equivalence of the
     closed-disk-plus-reciprocity Salem-number spelling with the
-    reciprocal degree-at-least-4 definition (Salem 1963 Lemma 1; Smyth
-    2015 Lemma 1) — the formal predicate is the stronger conjunction
+    reciprocal degree-at-least-4 definition (Salem 1963, p. 26; Smyth
+    2015, Lemma 1) — the formal predicate is the stronger conjunction
     and is only ever a conclusion; Boyd's converse (Boyd 1977); Salem
     1944 (S closed); any rate of approach of the Salem numbers to
-    alpha; Bertin et al. 1992 Theorem 6.4.1 as such (pinned only by
-    pointer). No physical claim is part of the compared statements.
+    alpha; Boyd's "for all sufficiently large m" (the compared
+    constructions assert some m per eps); Bertin et al. 1992 Theorem
+    6.4.1 as such (pinned only by pointer).
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
   # Every compared theorem's #print axioms output (terminal, in-build,
   # in Solution.lean) is exactly [propext, Classical.choice,
-  # Quot.sound]; the same audit over all twenty-one top-level theorems
-  # across the proof modules, and over the three declarations of
-  # SalemPisot, gives the same list. The Challenge module carries the three
-  # statements sorry-proved as the comparison surface; Solution proves
-  # all of them by transfer. sorry_count is over the proof development
-  # (the seven proof modules and Solution); the three Challenge
+  # Quot.sound]; the same audit over all twenty top-level theorems of
+  # the six proof modules (the `theorem`-keyword declarations:
+  # PdtPisotLadder 2, PdtSalemCircle 3, PdtSalemArith 2, PdtSalemMinus
+  # 5, PdtSalemEndgame 2, PdtSalemQuadUnit 6) and over the nine
+  # declarations of the bridge module SalemPisot (five theorems, four
+  # lemmas) gives the same list (run 2026-09-01 at the pin). The
+  # Challenge module carries the three statements sorry-proved as the
+  # comparison surface; Solution proves all of them by transfer.
+  # sorry_count is over the proof development (the six proof modules,
+  # the bridge module SalemPisot, and Solution); the three Challenge
   # placeholders are the comparison surface by construction and are
   # the only `sorry` in the repository.
 
@@ -447,9 +504,12 @@ automation:
         theorem — each closed against the compiler before the next was
         begun; the Pisot-number bridge and the comparison surface
         (Challenge/Solution) were then written and built green in this
-        repository.
+        repository, and after the audit of 2026-09-01 the two module
+        assemblies were re-run in the bridge module with the index and
+        the family root kept, so that compared statements (2) and (3)
+        carry their constructions.
       cost:
-        wall_time: "several sessions in late August 2026 for the proof modules; one session (2026-09-01) for the bridge and the comparison surface"
+        wall_time: "several sessions in late August 2026 for the proof modules; one session (2026-09-01) for the bridge, the comparison surface, and the audit resolution"
         spend_usd: "subscription-based"
         hardware: "local machine, with a remote container for the module builds"
       prompting_notes: >-
@@ -459,10 +519,7 @@ automation:
         (explicit real phases and the intermediate value theorem for
         the circle counts; a multiset squeeze for the trichotomy; the
         Gauss step for the arithmetic); proofs iterated against the
-        compiler section by section. The Pisot-number form was added
-        after a scoping judgment identified the pattern quantifier as
-        the one fidelity gap between the pattern-form theorem and
-        Salem's statement.
+        compiler section by section.
     - method: "manual"
       models: []
       framework: "n/a"
@@ -487,33 +544,39 @@ fidelity:
     numbers; the proof modules' theorem salem_theorem_full quantifies
     over monic integer polynomials with the Pisot pattern (one real
     root alpha > 1, the other complex roots strictly inside the unit
-    circle, conjugation-closed), which is strictly more general —
-    X^k times a minimal polynomial has the pattern — and that
-    generality is the entry's, not the literature's. The compared
-    flagship salem_theorem is therefore the classical Pisot-number
-    form, transported from the pattern form through pattern_of_pisot;
-    the pattern form is supporting, not compared. (b) THE PISOT
+    circle, conjugation-closed) — a larger index set (X^k times a
+    minimal polynomial has the pattern) but equivalent in content to
+    the Pisot-number form: the large root of any pattern polynomial is
+    itself a Pisot number, and pattern_of_pisot supplies the converse.
+    Compared statement (1), salem_theorem, is the classical
+    Pisot-number form, transported from the pattern form through
+    pattern_of_pisot; the pattern form is supporting, not compared.
+    (b) THE PISOT
     SPELLING: 1 < alpha, IsIntegral Z alpha, and every z in
     (minpoly Q alpha).aroots C other than alpha has norm < 1 — the
     formal-conjectures spelling; by Polynomial.mem_aroots it is
     equivalent to the aeval form used for the Salem conclusion. (c)
     THE SALEM SPELLING: Salem's class-T definition (1963, p. 26) plus
     the explicit clause that 1/tau is a conjugate. Classically the
-    clause and "degree at least 4" follow (Salem 1963 Lemma 1; Smyth
-    2015 Lemma 1); that equivalence is not formalized, and since the
+    clause and "degree at least 4" follow (Salem 1963, p. 26; Smyth
+    2015, Lemma 1); that equivalence is not formalized, and since the
     predicate is only ever a conclusion the compared statements are, if
     anything, stronger than the printed ones, never weaker. Reciprocal
     quadratic Pisot units are not Salem numbers under either spelling
     (no conjugate on the circle), so the theorem's content at those
     points is about nearby Salem numbers of degree at least 4, exactly
     as in the book. (d) THE NONDEGENERACY. Statement (2) carries
-    P(1/alpha) != 0, the sharp form of Salem's proviso "Q and P will
-    not be identical" and of Boyd's "provided P is not a reciprocal
-    quadratic"; the book runs Case 1 under the proviso and handles the
-    quadratic units in Case 2, and the supporting pattern-form theorem
-    unifies the two through the reduction lemma — a presentational
-    unification of Salem's own cases, not a strengthening of the
-    theorem, which has no gap. (e) CONJUGATION CLOSURE. Statement (2)
+    P(1/alpha) != 0 — the exact form of Boyd's proviso "provided P is
+    not a reciprocal quadratic" and of the reason clause of Salem's,
+    "so that Q and P will not be identical"; Salem's stated hypothesis,
+    "theta is not a quadratic unit", is stronger (see (g)). In the
+    construction form the hypothesis is load-bearing: it is exactly the
+    existence of the sign e. The book runs Case 1 under the proviso and
+    handles the quadratic units in Case 2, and the supporting
+    pattern-form theorem unifies the two through the reduction lemma —
+    a presentational unification of Salem's own cases, not a
+    strengthening of the theorem, which has no gap. (e) CONJUGATION
+    CLOSURE. Statement (2)
     retains the hypothesis that the inside multiset is
     conjugation-closed although it follows from the integer
     coefficients (pattern_of_simple_root derives it); the compared
@@ -523,22 +586,30 @@ fidelity:
     arithmetic certificates carry the two integer-degeneracy
     exclusions (tau not in Z, tau + 1/tau not in Z), discharged in (1)
     and (2) by finiteness along the ladders and in (3) directly. (g)
-    REMARKS ON THE PRINTED PROOF, as read by the author from Salem 1963
-    pp. 30-31 in the literature audit of 2026-08-26, recorded as
-    fidelity observations only — not as gaps (the classical proof is
-    complete under its evident intended reading) and not as claims of
-    any kind. First, Case 1's stated hypothesis is "theta is not a
-    quadratic unit", while the exact degeneracy of the construction is
-    that P be reciprocal, i.e. the norm +1 quadratic units (conjugate
-    1/theta); a norm -1 quadratic Pisot unit such as the golden ratio
-    is a quadratic unit that Case 1's argument covers verbatim (its
+    A REMARK ON THE PRINTED PROOF, as read by the author from Salem
+    1963 pp. 30-31 in the literature audit of 2026-08-26, recorded as a
+    fidelity observation only — not as a gap (the classical proof is
+    complete under its evident intended reading) and not as a claim of
+    any kind: Case 1's stated hypothesis is "theta is not a quadratic
+    unit", while the exact degeneracy of the construction is that P be
+    reciprocal, i.e. the norm +1 quadratic units (conjugate 1/theta); a
+    norm -1 quadratic Pisot unit such as the golden ratio is a
+    quadratic unit that Case 1's argument covers verbatim (its
     P(1/alpha) != 0) and to which Case 2's deduction of a conjugate
-    1/theta does not apply — the kernel's split on P(1/alpha) = 0 is
-    the exact one. Second, the count of real roots of the Chebyshev
-    form in Case 2 is printed as m - 1, where the kernel's circle count
-    for the pulled-back family gives 2m unimodular roots (m real roots
-    of the Chebyshev form under x = y + 1/y); the discrepancy affects
-    nothing in the argument.
+    1/theta does not apply — the split on P(1/alpha) = 0 is the split
+    the kernel takes. (h) THE CONSTRUCTION FORM. Statements (2) and (3)
+    conclude with the family polynomial: (2) with a sign e = ±1, the
+    sign of P(1/alpha), some X^m P + e P.reverse (m >= 2) having a
+    Salem root below alpha and some X^m P - e P.reverse (m >= 2) one
+    above — P.reverse being z^p P(1/z), these are Boyd's two members
+    eps = ±1 of z^m P(z) + eps z^p P(1/z), one per side; (3) with the
+    members eps = +1 (below) and eps = -1 (above) of
+    (X^2 - rX + 1)(X^{2m} + 1) + eps X^{m+1}, m >= 1. What is NOT
+    stated is Boyd's "for all sufficiently large m": each compared
+    construction asserts, per eps, the existence of some index m (the
+    eventual-in-m statement lives in the ladders of the proof modules).
+    The index bounds m >= 2 and m >= 1 are the bounds the assemblies
+    produce, printed as stated.
 
 review:
   status: "self-assessed"
@@ -546,32 +617,41 @@ review:
     - "Stephanie Alexander"
   notes: >-
     Statements audited by the author against the sources; the kernel
-    and the axiom audit are the acceptance criteria. An in-house
-    adversarial scoping pass, automated (AI-assisted: Anthropic Claude,
-    in Claude Code, under the author's direction), was applied on
-    2026-09-01 before the comparison surface was written: a kernel
-    probe that re-verified the six proof modules in a fresh build at
-    the pin (8569 jobs; all twenty-one top-level theorems on propext,
-    Classical.choice, Quot.sound; zero sorry, native_decide, axiom,
-    admit), a literature probe that Crossref/zbMATH/Numdam-verified
-    every citation and located "Theorem IV" in the 1963 monograph
-    rather than in either Duke paper, a prior-art sweep, and an
-    adversarial judge whose conditions — a compared flagship
-    quantified over Pisot numbers (hence the bridge module), a
-    surface of three statements with the routine lemmas demoted to
-    supporting, citations to the external literature only, the
-    exclusion of every instance-level module, and a docstring scrub of
-    process vocabulary — are the conditions implemented here. A
-    four-lens audit of this comparison surface (mathematical fidelity,
-    kernel integrity, metadata and citations, repository prose) is
-    scheduled and has NOT been performed on this revision; the
-    author's literature audit of 2026-08-26 (page images of Salem 1963
-    pp. 26-31; Boyd 1978; Smyth 2015) is the source of the quotations.
+    and the axiom audit are the acceptance criteria. Before the
+    comparison surface was written, an automated review pass
+    (AI-assisted: Anthropic Claude, in Claude Code, under the author's
+    direction; 2026-09-01) re-verified the six proof modules in a fresh
+    build at the pin (8569 jobs; all twenty top-level theorems on
+    propext, Classical.choice, Quot.sound; zero sorry, native_decide,
+    axiom, admit — the bridge module SalemPisot was written after that
+    build and is covered by the in-build axiom audit of Solution and by
+    the 2026-09-01 audit over its own declarations), checked every
+    citation against Crossref, zbMATH, or Numdam, located "Theorem IV"
+    in the 1963 monograph rather than in either Duke paper, swept prior
+    art, and required that compared statement (1) quantify over Pisot
+    numbers (hence the bridge module), that the surface consist of
+    three statements with the routine lemmas labelled supporting, and
+    that citations go to the external literature only. A four-part
+    audit of this comparison surface (mathematical fidelity, kernel
+    integrity, metadata and citations, repository prose; AI-assisted
+    under the author's direction; external sources only) was performed
+    on 2026-09-01 on the first revision and returned 31 findings (5
+    blocking; by part: fidelity 6, kernel 6, metadata 7, prose 12), all
+    addressed in the present revision — each applied, or recorded
+    where the audit itself required no change: compared statements (2)
+    and (3) restated to carry their constructions (the family root in
+    the conclusion), the McKee–Smyth title corrected, the theorem count
+    corrected to twenty, the 1945 section attribution reduced to what
+    was sighted, and the wording, counts, labels, and citation
+    descriptions the audit named. Status remains self-assessed (no
+    external reviewer). The author's literature audit of 2026-08-26
+    (page images of Salem 1963 pp. 26-31; Boyd 1978; Smyth 2015) is
+    the source of the quotations.
 
 alignment:
   namespace: "SalemTheorem"
   statements:
-    - source: "Salem 1963, Ch. III, Theorem IV, p. 30 (every number of the class S is a limit point of numbers of the class T on both sides); origin Salem 1945, Section 6"
+    - source: "Salem 1963, Ch. III, Theorem IV, p. 30 (every number of the class S is a limit point of numbers of the class T on both sides); origin Salem 1945"
       lean: "SalemTheorem.salem_theorem"
       module: "Solution"
       status: "proved"
@@ -588,23 +668,32 @@ alignment:
       module: "Solution"
       status: "proved"
       note: >-
-        Pattern data inline, the nondegeneracy as P(1/alpha) != 0. The
-        sign of Q(alpha) = alpha^p P(1/alpha) routes the plus family to
-        one side and the minus family (z^m P - Q, with the root z = 1
-        divided out in the book) to the other; each ladder's roots are
-        nondegenerate eventually and the arithmetic certificates make
-        them Salem numbers. Conjugation closure is retained as a
-        hypothesis though derivable.
+        Pattern data inline, the nondegeneracy as P(1/alpha) != 0, and
+        the family in the conclusion: a sign e = ±1 with
+        0 < e * P(1/alpha), and per eps some m >= 2 with a Salem root of
+        X^m P + C e * P.reverse in (alpha - eps, alpha) and some m >= 2
+        with a Salem root of X^m P - C e * P.reverse in
+        (alpha, alpha + eps). The sign of Q(alpha) = alpha^p P(1/alpha)
+        routes the plus family to one side and the minus family
+        (z^m P - Q, with the root z = 1 divided out in the book) to the
+        other; each ladder's roots are nondegenerate eventually and the
+        arithmetic certificates make them Salem numbers. Boyd's "for all
+        sufficiently large m" is not stated. Conjugation closure is
+        retained as a hypothesis though derivable.
     - source: "Salem 1963, p. 31, Case 2 (the Chebyshev family (x - r) T_m(x) ± 1 with x = y + 1/y for the quadratic units)"
       lean: "SalemTheorem.salem_quadratic_unit"
       module: "Solution"
       status: "proved"
       note: >-
         The reciprocal quadratic Pisot unit enters hypothesis-style
-        (1 < alpha, alpha^2 = r alpha - 1, 3 <= r). The family is
-        Salem's, pulled back through x = y + 1/y to
-        (X^2 - rX + 1)(X^{2m} + 1) + eps X^{m+1}, eps = +1 below and
-        -1 above; 2m unimodular roots by sign alternation on the grid
+        (1 < alpha, alpha^2 = r alpha - 1, 3 <= r), and the family is in
+        the conclusion: per eps some m >= 1 with a Salem root of
+        (X^2 - C r * X + 1)(X^(2m) + 1) + X^(m+1) in
+        (alpha - eps, alpha) and some m >= 1 with a Salem root of
+        (X^2 - C r * X + 1)(X^(2m) + 1) - X^(m+1) in
+        (alpha, alpha + eps) — Salem's family pulled back through
+        x = y + 1/y, the member eps = +1 below and eps = -1 above; 2m
+        unimodular roots by sign alternation on the grid
         k pi / m, one real root in (r - 1, r) at distance O(2^{-m})
         from alpha, the trichotomy by the multiset squeeze, and the two
         integer degeneracies excluded directly (no integer in

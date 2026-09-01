@@ -7,8 +7,8 @@ import PdtSalemCircle
 The arithmetic certificate for Salem's construction: a real root
 `tau > 1` of the integer family, excluded from the two integer
 degeneracies, is a Salem number; the exclusions are discharged for the
-ladder sequence in the assembly (`PdtSalemEndgame`); Kronecker's
-theorem is not needed (the Gauss step covers all degenerate cases).
+ladder sequence in the assembly (`PdtSalemEndgame`); Kronecker's theorem
+is not needed (the Gauss step covers all degenerate cases).
 
 Setting: `Pz : Polynomial ℤ` monic whose complex image is the `PdtSalemCircle`
 product `P alpha inside` (one root `alpha > 1`, the rest strictly inside
@@ -381,7 +381,7 @@ lemma reflect_P_eq_Q (alpha : ℝ) (inside : Multiset ℂ) :
       _ = (SalemCircle.Q alpha inside).eval z := SalemCircle.mirror_P alpha inside hz0
   exact Set.Infinite.mono hsub ((Set.finite_singleton 0).infinite_compl)
 
-/-- **The reverse bridge** (bonus gate): the actual Salem companion — the
+/-- **The reverse bridge**: the actual Salem companion — the
 reverse polynomial of `Pz` — has complex image the mirrored product `Q`,
 discharging the hypothesis `hQmap` of `salem_certificate` for
 `Qz = Pz.reverse`. -/

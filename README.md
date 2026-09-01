@@ -19,23 +19,37 @@ closed unit disk, at least one on the unit circle.
   number in `(α − ε, α)` and one in `(α, α + ε)`. The Pisot hypothesis
   is spelled `1 < α`, `IsIntegral ℤ α`,
   `∀ z ∈ (minpoly ℚ α).aroots ℂ, z ≠ α → ‖z‖ < 1`.
-- `salem_construction_two_sided` — **the main construction at its sharp
-  classical scope** (Salem 1963, p. 30, Case 1; Boyd 1978, p. 1252,
+- `salem_construction_two_sided` — **the main construction, with its
+  family root** (Salem 1963, p. 30, Case 1; Boyd 1978, p. 1252,
   eq. (26)). For a monic integer polynomial `P` with the Pisot pattern
   — complex factorization `(X − α)·∏(X − z)` with `α > 1` real and every
   `z` strictly inside the unit circle, conjugation-closed — and the
-  nondegeneracy `P(1/α) ≠ 0` (Salem: "Q and P will not be identical";
-  Boyd: "provided P is not a reciprocal quadratic"), the families
-  `z^m·P ± z^p·P(1/z)` deliver Salem numbers on both sides of `α`.
-- `salem_quadratic_unit` — **the excluded case** (Salem 1963, p. 31,
-  Case 2). Salem numbers approach every reciprocal quadratic Pisot unit
-  `α² = rα − 1`, `r ≥ 3`, from both sides, via Salem's Chebyshev family
-  `(x − r)·T_m(x) ∓ 1`, `x = y + 1/y`, in the pulled-back polynomial form
-  `(X² − rX + 1)(X^{2m} + 1) ± X^{m+1}`.
+  nondegeneracy `P(1/α) ≠ 0` (the exact form of Boyd's proviso
+  "provided P is not a reciprocal quadratic" and of the reason clause of
+  Salem's, "so that Q and P will not be identical"; Salem's stated
+  hypothesis, "θ not a quadratic unit", is stronger), there is a sign
+  `e = ±1` — the sign of `P(1/α)` — such that for every `ε > 0` some
+  `X^m·P + e·P.reverse` with `m ≥ 2` has a Salem root in `(α − ε, α)`
+  and some `X^m·P − e·P.reverse` with `m ≥ 2` has a Salem root in
+  `(α, α + ε)`; `P.reverse` is `z^p·P(1/z)`, `p = deg P`. The
+  nondegeneracy is load-bearing (it is the existence of the sign), and
+  Boyd's "for all sufficiently large m" is not stated: the statement
+  asserts, per `ε`, some index `m`.
+- `salem_quadratic_unit` — **the excluded case, with its family root**
+  (Salem 1963, p. 31, Case 2). For every reciprocal quadratic Pisot
+  unit `α² = rα − 1`, `r ≥ 3`, and every `ε > 0`, some
+  `(X² − rX + 1)(X^{2m} + 1) + X^{m+1}` with `m ≥ 1` has a Salem root
+  in `(α − ε, α)` and some `(X² − rX + 1)(X^{2m} + 1) − X^{m+1}` with
+  `m ≥ 1` has a Salem root in `(α, α + ε)` — Salem's Chebyshev family
+  `(x − r)·T_m(x) ∓ 1`, `x = y + 1/y`, in pulled-back polynomial form.
+
+Statement (1) is the theorem; (2) and (3) each carry their
+construction, and neither follows from (1), since their conclusions
+name a root of a specific polynomial.
 
 A Salem number is spelled by Salem's definition of the class T (1963,
 p. 26) with the clause that `1/τ` is a conjugate stated explicitly —
-classically a consequence (Salem 1963, Lemma 1; Smyth 2015, Lemma 1),
+classically a consequence (Salem 1963, p. 26; Smyth 2015, Lemma 1),
 here part of the conclusion; the equivalence with the reciprocal
 degree-≥-4 definition is not formalized. No custom definitions appear
 in the compared statements.
@@ -45,24 +59,31 @@ in the compared statements.
 The proof modules prove a **pattern-form** theorem, `salem_theorem_full`
 (`PdtSalemQuadUnit`): for any monic integer polynomial with the Pisot
 pattern, Salem numbers approach `α` from both sides, with no
-nondegeneracy hypothesis. It is strictly more general than the classical
-statement (`X^k` times a minimal polynomial has the pattern), and the
+nondegeneracy hypothesis. It is stated over pattern polynomials rather
+than Pisot numbers — a larger index set (`X^k` times a minimal
+polynomial has the pattern) but equivalent in content, since the large
+root of any pattern polynomial is itself a Pisot number — and the
 compared `salem_theorem` is the classical Pisot-number form transported
 from it through the bridge `SalemPisot.pattern_of_pisot`: the minimal
 polynomial over `ℤ` of a Pisot number carries the pattern data (the Gauss
 step `minpoly ℚ α = (minpoly ℤ α).map ℚ`, ℤ being integrally closed;
 separability of the irreducible minimal polynomial in characteristic
 zero; conjugation-invariance of integer coefficients). The pattern-form
-theorem splits on `P(1/α) = 0`: the nonzero branch is
-`salem_construction_two_sided`; the zero branch reduces to
-`salem_quadratic_unit` through the supporting lemma
-`reciprocal_quadratic_of_inv_root` — a pattern polynomial vanishing at
-`1/α` forces `α² = rα − 1`, `r ≥ 3` (the elementary "reciprocal Pisot ⇒
-quadratic", McKee–Smyth 2012, Lemma 6.2). The book runs Case 1 under the
-proviso and handles the quadratic units in Case 2; the kernel unifies
-both cases in a single statement — a presentational unification of
-Salem's own two cases, not a strengthening of the theorem, which has no
-gap.
+theorem splits on `P(1/α) = 0`: the nonzero branch is the assembly
+`PdtSalemEndgame.salem_two_sided`; the zero branch reduces to
+`PdtSalemQuadUnit.salem_two_sided_quad_unit` through the supporting
+lemma `reciprocal_quadratic_of_inv_root` — a pattern polynomial
+vanishing at `1/α` forces `α² = rα − 1`, `r ≥ 3` (the elementary
+"reciprocal Pisot ⇒ quadratic", McKee–Smyth 2012, Lemma 6.2). Those two
+assemblies conclude with a Salem number in each window and discard the
+index and the family polynomial; compared statements (2) and (3) are
+the same assemblies re-run in `SalemPisot`
+(`SalemPisot.salem_construction_two_sided`,
+`SalemPisot.salem_quadratic_unit`) with the index `m` and the root
+equation kept in the conclusion. The book runs Case 1 under the proviso
+and handles the quadratic units in Case 2; the kernel unifies both
+cases in a single statement — a presentational unification of Salem's
+own two cases, not a strengthening of the theorem, which has no gap.
 
 Underneath: the circle counts — `m + p − 2` unimodular roots of the plus
 family `z^m·P + z^p·P(1/z)` (`p = deg P`), `m + p − 3` interior circle
@@ -83,10 +104,11 @@ Pisot numbers were isolated by Pisot (Ann. Sc. Norm. Sup. Pisa 7 (1938),
 (1940); Proc. Cambridge Philos. Soc. 37 (1941); J. London Math. Soc. 17
 (1942)); Salem proved the set S closed (Duke Math. J. 11 (1944),
 103–108, Vijayaraghavan's conjecture). Salem numbers were defined and
-first studied in Salem's 1945 paper (Duke Math. J. 12, 153–172, §6),
-where the construction `z^m·P(z) ± z^k·P(1/z)` and the two-sided limit
-originate — the result printed as Theorem IV in the 1963 monograph
-(pp. 30–31, with Lemma 1, p. 26, for the definition of T). Boyd
+first studied in Salem's 1945 paper (Duke Math. J. 12, 153–172; §6 for
+the definition, per Smyth 2015), where the construction
+`z^m·P(z) ± z^p·P(1/z)` (Boyd writes `k` for the degree `p`) and the
+two-sided limit originate — the result printed as Theorem IV in the
+1963 monograph (pp. 30–31; the definition of T on p. 26). Boyd
 (Math. Comp. 32 (1978), p. 1252, eq. (26)) states the construction with
 the proviso "provided P is not a reciprocal quadratic"; Boyd (Duke Math.
 J. 44 (1977)) proved the converse — every Salem number arises from the
@@ -114,15 +136,16 @@ the pin.
 
 `Challenge.lean` (imports Mathlib only) states the three results with
 placeholder proofs; `Solution.lean` proves them by transfer from the
-proof modules — `PdtPisotLadder` (the below-ladder), `PdtSalemCircle`
-(the circle count and the trichotomy), `PdtSalemArith` (the arithmetic
-certificate), `PdtSalemMinus` (the minus family), `PdtSalemEndgame` (the
-above-ladder, the finiteness discharge, and the assembly
-`salem_two_sided`), `PdtSalemQuadUnit` (the quadratic-unit family, the
-reduction lemma, and `salem_theorem_full`), and `SalemPisot` (the
-Pisot-number bridge and `salem_theorem`); `comparator.json` is the
-machine comparison surface; `formalization.yaml` carries sources,
-classification, and disclosure.
+bridge module `SalemPisot` (the Pisot-number bridge, `salem_theorem`,
+and the two assemblies re-run with their family roots kept), which
+rests on the six proof modules — `PdtPisotLadder` (the below-ladder),
+`PdtSalemCircle` (the circle count and the trichotomy), `PdtSalemArith`
+(the arithmetic certificate), `PdtSalemMinus` (the minus family),
+`PdtSalemEndgame` (the above-ladder, the finiteness discharge, and the
+assembly `salem_two_sided`), and `PdtSalemQuadUnit` (the quadratic-unit
+family, the reduction lemma, and `salem_theorem_full`);
+`comparator.json` is the machine comparison surface;
+`formalization.yaml` carries sources, classification, and disclosure.
 
 ```
 lake exe cache get

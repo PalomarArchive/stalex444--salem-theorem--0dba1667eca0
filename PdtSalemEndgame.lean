@@ -8,10 +8,11 @@ import PdtSalemMinus
 # PdtSalemEndgame — the two-sided assembly
 
 The two-sided assembly of Salem's construction: for every monic integer polynomial with the
-Pisot pattern and `P(1/alpha) ≠ 0` (the honest nondegeneracy — it fails
-exactly for the self-reciprocal quadratic patterns, where the
+Pisot pattern and `P(1/alpha) ≠ 0` (the nondegeneracy — it fails
+exactly when `1/alpha` is a root of `P`, i.e. when `X² − rX + 1`
+divides `P`, by the reduction lemma of `PdtSalemQuadUnit`; there the
 construction itself degenerates), Salem numbers approach `alpha` from
-both sides.  Assembles `PdtPisotLadder` (below-ladder), the new
+both sides.  Assembles `PdtPisotLadder` (below-ladder), the
 above-ladder, `PdtSalemCircle`/`PdtSalemMinus` (circle counts +
 trichotomies through the certificates), and `PdtSalemArith`
 (certificates + reverse bridge).
@@ -658,7 +659,7 @@ lemma exists_salem_above (alpha : ℝ) (halpha : 1 < alpha)
 /-- **The two-sided assembly.**  Every Pisot-pattern polynomial —
 monic over ℤ, complex factorization `(X − C α)·∏ (X − C r)` with
 `α > 1` and the conjugation-closed inside roots strictly inside the
-unit circle — with the honest nondegeneracy `P(1/α) ≠ 0` has Salem
+unit circle — with the nondegeneracy `P(1/α) ≠ 0` has Salem
 numbers approaching `α` from BOTH sides: for every `ε > 0` there are
 Salem numbers in `(α − ε, α)` and in `(α, α + ε)`.
 

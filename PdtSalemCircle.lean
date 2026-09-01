@@ -32,7 +32,7 @@ The three theorems:
   each valued in an open half-plane, hence continuous; `ψ` climbs by
   `(m+p−2)·π` across `[0, 2π]`, and the intermediate value theorem
   plants one root per half-period grid point — no argument principle,
-  no complex analysis;
+  no Rouché theorem;
 * **the trichotomy** (`salem_root_trichotomy`): if moreover `τ > 1` is
   a root of `R_m`, then EVERY root is unimodular or lies in
   `{τ, 1/τ}` — the circle points, `τ`, and `1/τ` already exhaust the

@@ -5,14 +5,16 @@ import PdtSalemMinus
 import PdtSalemEndgame
 
 /-!
-# PdtSalemQuadUnit — the reciprocal-quadratic case and full Theorem IV
+# PdtSalemQuadUnit — the reciprocal-quadratic case and the pattern-form theorem
 
 The reciprocal-quadratic case of Salem's theorem, via Salem's second
 construction in its explicit form
 `B = (X² − rX + 1)(X^{2m} + 1) ± X^{m+1}` (Chebyshev-free), the
 reduction lemma (a Pisot-pattern polynomial vanishing at `1/alpha`
-forces `alpha` reciprocal quadratic), and `salem_theorem_full` — Salem's
-Theorem IV with no nondegeneracy hypothesis.  The sign `eps = −1`
+forces `alpha` reciprocal quadratic), and `salem_theorem_full` — the
+pattern-form theorem, which unifies Salem's two cases in one statement
+(supporting; the compared Salem's Theorem IV for Pisot numbers is
+`SalemPisot.salem_theorem`).  The sign `eps = −1`
 approaches from above, `eps = +1` from below.
 
 Setting: `alpha > 1` a reciprocal quadratic Pisot unit —
@@ -30,7 +32,8 @@ argument principle); off the circle the normalized form
 `B(y) = y^{m+1}·((y + 1/y − r)(y^m + y^{−m}) + eps)` plants one real
 root just above `alpha` (`eps = −1`) or just below (`eps = +1`), at
 distance `O(2^{−m})`; the multiset squeeze and the arithmetic
-certificate (fourth port of `PdtSalemArith.salem_certificate`) promote
+certificate (the third certificate, the second port of
+`PdtSalemArith.salem_certificate`) promote
 the root to a Salem number, the two integer degeneracies being excluded
 DIRECTLY: the root lies in `(r − 1, r)` which contains no integer, and
 its trace displacement `tau + 1/tau − r = −eps/(tau^m + tau^{−m})` is
@@ -42,9 +45,11 @@ Main results:
   numbers approach a reciprocal quadratic Pisot unit from both sides;
 * `reciprocal_quadratic_of_inv_root`: a Pisot-pattern polynomial
   vanishing at `1/alpha` forces `alpha² = r·alpha − 1`, `3 ≤ r`;
-* `salem_theorem_full`: **Salem's Theorem IV** — EVERY
-  Pisot-pattern polynomial has Salem numbers approaching its large root
-  from both sides, with NO nondegeneracy hypothesis.
+* `salem_theorem_full`: the pattern-form theorem — every Pisot-pattern
+  polynomial has Salem numbers approaching its large root from both
+  sides; it unifies Salem's two cases in one statement (supporting; the
+  compared Salem's Theorem IV for Pisot numbers is
+  `SalemPisot.salem_theorem`).
 
 The reduction lemma is proved without conjugation-closure.
 -/
@@ -546,7 +551,7 @@ lemma trace_not_int (r eps : ℤ) (heps : eps = 1 ∨ eps = -1) {m : ℕ} (hm : 
     rw [hd] at h2
     rcases heps with h | h <;> rw [h] at h2 <;> norm_num at h2
 
-/-! ### The trichotomy — the fourth multiset squeeze -/
+/-! ### The trichotomy — the third multiset squeeze -/
 
 /-- **The trichotomy for the quadratic-unit family**: if `tau > 1` is a
 root of `B`, then EVERY complex root is unimodular or lies in
@@ -643,10 +648,11 @@ theorem Bfam_trichotomy (r eps : ℤ) (hr : 3 ≤ r) (heps : eps = 1 ∨ eps = -
     · exact Or.inr (Or.inl h1)
     · exact Or.inr (Or.inr (Finset.mem_singleton.mp h1))
 
-/-! ### The arithmetic Salem-ness certificate — fourth port -/
+/-! ### The arithmetic Salem-ness certificate — the second port -/
 
 /-- **The arithmetic certificate for the quadratic-unit family** — the
-fourth verbatim port of `PdtSalemArith.salem_certificate`: a real root
+third certificate, the second verbatim port of
+`PdtSalemArith.salem_certificate`: a real root
 `tau > 1` of `B`, excluded from the two integer degeneracies, is an
 algebraic integer whose conjugates fill the closed unit disk, one ON
 the circle, with `1/tau` among them. -/
@@ -1226,10 +1232,12 @@ theorem reciprocal_quadratic_of_inv_root
       have hx : alpha * alpha⁻¹ = 1 := mul_inv_cancel₀ ha0
       linear_combination alpha * htr2 - hx
 
-/-- **THE FULL THEOREM — Salem's Theorem IV**: every Pisot-pattern
-polynomial (monic over ℤ, one real root `alpha > 1`, all other roots
-strictly inside the unit circle, conjugation-closed) has Salem numbers
-approaching `alpha` from BOTH sides — with NO nondegeneracy hypothesis.
+/-- **The pattern-form theorem** (supporting; the compared Salem's
+Theorem IV for Pisot numbers is `SalemPisot.salem_theorem`): every
+Pisot-pattern polynomial (monic over ℤ, one real root `alpha > 1`, all
+other roots strictly inside the unit circle, conjugation-closed) has
+Salem numbers approaching `alpha` from both sides; the statement
+unifies Salem's two cases in one.
 If `P(1/alpha) ≠ 0` this is `PdtSalemEndgame.salem_two_sided`; if
 `P(1/alpha) = 0` the reduction forces `alpha` reciprocal quadratic and
 the explicit family closes the case. -/
