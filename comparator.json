@@ -1,0 +1,14 @@
+{
+ "challenge_module": "Challenge",
+ "solution_module": "Solution",
+ "theorem_names": [
+  "SalemTheorem.salem_theorem",
+  "SalemTheorem.salem_construction_two_sided",
+  "SalemTheorem.salem_quadratic_unit"
+ ],
+ "permitted_axioms": [
+  "propext",
+  "Quot.sound",
+  "Classical.choice"
+ ]
+}
