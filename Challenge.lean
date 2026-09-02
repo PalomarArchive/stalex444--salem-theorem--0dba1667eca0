@@ -33,8 +33,7 @@ every `ε > 0`, a Salem number in `(α − ε, α)` and one in `(α, α + ε)`.
 (2) `salem_construction_two_sided` — Case 1 as a construction: for the
 pattern data of a monic integer polynomial `P` (one real root `α > 1`,
 the other complex roots strictly inside the unit circle,
-conjugation-closed) with the nondegeneracy `P(1/α) ≠ 0` — the exact
-form of Boyd's proviso and of the reason clause of Salem's ("so that Q
+conjugation-closed) with the nondegeneracy `P(1/α) ≠ 0` — a proviso that on the pattern domain is strictly STRONGER than Boyd's — coinciding, when P is the minimal polynomial, with Boyd's and with the reason clause of Salem's ("so that Q
 and P will not be identical"; Salem's stated hypothesis, "θ not a
 quadratic unit", is stronger) — the conclusion names the family
 polynomial: with `e = ±1` the sign of `P(1/α)`, for every `ε > 0` some
@@ -100,8 +99,8 @@ theorem salem_theorem
 Case 1; Boyd 1978, p. 1252, eq. (26)): for a monic integer polynomial
 `P` with the Pisot pattern — one real root `α > 1`, every other complex
 root strictly inside the unit circle, conjugation-closed — and the
-nondegeneracy `P(1/α) ≠ 0` (the exact form of Boyd's proviso "provided
-P is not a reciprocal quadratic" and of the reason clause of Salem's,
+nondegeneracy `P(1/α) ≠ 0` (a proviso that on the pattern domain is strictly STRONGER than Boyd's — coinciding, when P is the minimal polynomial, with Boyd's "provided
+P is not a reciprocal quadratic" and with the reason clause of Salem's,
 "so that Q and P will not be identical"; Salem's stated hypothesis,
 "θ not a quadratic unit", is stronger), there is a sign `e = ±1` — the
 sign of `P(1/α)` — such that for every `ε > 0` some

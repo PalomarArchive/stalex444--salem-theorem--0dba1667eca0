@@ -28,9 +28,9 @@ project:
     the conclusion: for the pattern data of a monic integer polynomial
     P (one real root alpha > 1, every other complex root strictly
     inside the unit circle, conjugation-closed) under the nondegeneracy
-    P(1/alpha) != 0 — the exact form of Boyd's proviso "provided P is
+    P(1/alpha) != 0 — a proviso that on the pattern domain is strictly STRONGER than Boyd's — coinciding, when P is the minimal polynomial, with Boyd's "provided P is
     not a reciprocal quadratic" (Math. Comp. 32 (1978), p. 1252,
-    eq. (26)) and of the reason clause of Salem's, "so that Q and P
+    eq. (26)) and with the reason clause of Salem's, "so that Q and P
     will not be identical" (Salem's stated hypothesis, "theta not a
     quadratic unit", is stronger; fidelity (g)) — there is a sign
     e = ±1, the sign of P(1/alpha), such that for every eps > 0 some
@@ -566,8 +566,8 @@ fidelity:
     (no conjugate on the circle), so the theorem's content at those
     points is about nearby Salem numbers of degree at least 4, exactly
     as in the book. (d) THE NONDEGENERACY. Statement (2) carries
-    P(1/alpha) != 0 — the exact form of Boyd's proviso "provided P is
-    not a reciprocal quadratic" and of the reason clause of Salem's,
+    P(1/alpha) != 0 — a proviso that on the pattern domain is strictly STRONGER than Boyd's — coinciding, when P is the minimal polynomial, with Boyd's "provided P is
+    not a reciprocal quadratic" and with the reason clause of Salem's,
     "so that Q and P will not be identical"; Salem's stated hypothesis,
     "theta is not a quadratic unit", is stronger (see (g)). In the
     construction form the hypothesis is load-bearing: it is exactly the
@@ -610,6 +610,17 @@ fidelity:
     eventual-in-m statement lives in the ladders of the proof modules).
     The index bounds m >= 2 and m >= 1 are the bounds the assemblies
     produce, printed as stated.
+
+    (i) The nondegeneracy hypothesis of compared statement (2), P(1/alpha)
+    != 0, is stated on the generalized pattern domain, where it is
+    strictly stronger than Boyd's proviso: for P the minimal polynomial
+    it is equivalent to "P is not a reciprocal quadratic", but a pattern
+    polynomial carrying the reciprocal factor of the minimal polynomial
+    has P(1/alpha) = 0 without being a reciprocal quadratic, so such
+    reachable inputs are excluded by (2) although Boyd's condition would
+    admit them; those cases are covered by compared statement (1), whose
+    hypothesis is the Pisot number itself. The proviso is described
+    throughout as the stronger generalized form, not as Boyd's.
 
 review:
   status: "self-assessed"

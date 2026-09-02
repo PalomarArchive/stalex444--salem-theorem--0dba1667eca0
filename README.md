@@ -24,9 +24,8 @@ closed unit disk, at least one on the unit circle.
   eq. (26)). For a monic integer polynomial `P` with the Pisot pattern
   — complex factorization `(X − α)·∏(X − z)` with `α > 1` real and every
   `z` strictly inside the unit circle, conjugation-closed — and the
-  nondegeneracy `P(1/α) ≠ 0` (the exact form of Boyd's proviso
-  "provided P is not a reciprocal quadratic" and of the reason clause of
-  Salem's, "so that Q and P will not be identical"; Salem's stated
+  nondegeneracy `P(1/α) ≠ 0` (a proviso that on the pattern domain is strictly STRONGER than Boyd's — coinciding, when P is the minimal polynomial, with Boyd's
+  "provided P is not a reciprocal quadratic" and with the reason clause of Salem's, "so that Q and P will not be identical"; Salem's stated
   hypothesis, "θ not a quadratic unit", is stronger), there is a sign
   `e = ±1` — the sign of `P(1/α)` — such that for every `ε > 0` some
   `X^m·P + e·P.reverse` with `m ≥ 2` has a Salem root in `(α − ε, α)`
