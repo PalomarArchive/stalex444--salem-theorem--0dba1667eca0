@@ -1,10 +1,10 @@
 name = "salem-theorem"
-defaultTargets = ["PdtPisotLadder", "PdtSalemCircle", "PdtSalemArith", "PdtSalemMinus", "PdtSalemEndgame", "PdtSalemQuadUnit", "SalemPisot", "Challenge", "Solution"]
+defaultTargets = ["PdtPisotLadder", "PdtSalemCircle", "PdtSalemArith", "PdtSalemMinus", "PdtSalemEndgame", "PdtSalemQuadUnit", "SalemPisot", "PdtPisotBoundary", "PdtSalemFamily", "PdtSalemPlasticPattern", "SalemReciprocal", "SalemRate", "Challenge", "Solution"]
 
 [[require]]
 name = "mathlib"
 git = "https://github.com/leanprover-community/mathlib4.git"
-rev = "fabf563a7c95a166b8d7b6efca11c8b4dc9d911f"
+rev = "065356127b1dc0016f66b7283ce0ce2c4055aa55"
 
 [[lean_lib]]
 name = "PdtPisotLadder"
@@ -26,6 +26,21 @@ name = "PdtSalemQuadUnit"
 
 [[lean_lib]]
 name = "SalemPisot"
+
+[[lean_lib]]
+name = "PdtPisotBoundary"
+
+[[lean_lib]]
+name = "PdtSalemFamily"
+
+[[lean_lib]]
+name = "PdtSalemPlasticPattern"
+
+[[lean_lib]]
+name = "SalemReciprocal"
+
+[[lean_lib]]
+name = "SalemRate"
 
 [[lean_lib]]
 name = "Challenge"

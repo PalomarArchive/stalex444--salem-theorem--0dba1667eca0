@@ -1,0 +1,121 @@
+BUILD RECORD — salem-theorem v2 (candidate version 2 of PALOMAR-2026-09-02-000003)
+Generated 2026-11-27. Built from the registered version-1 tree, stalex444/salem-theorem at 887be76,
+which was not modified.
+
+TOOLCHAIN
+  lean-toolchain : leanprover/lean4:v4.35.0-rc2
+  lean --version : Lean (version 4.35.0-rc2, x86_64-unknown-linux-gnu, commit 11acb17ec6b07a8f9e9173e6845197929540936b, Release)
+  Mathlib rev    : 065356127b1dc0016f66b7283ce0ce2c4055aa55 (lakefile: git-form require at this rev)
+  lake-manifest (package name "salem-theorem"; dependency pins copied from
+  stalex444/mahler-minimizer-compositum, registered PALOMAR-2026-09-01-000005 v2/v3):
+  mathlib          065356127b1dc0016f66b7283ce0ce2c4055aa55
+  plausible        e50948299c4dc4a4c21b1c34b6a6a4fddc19f912
+  LeanSearchClient 95e037bfdc31d3916ac615446847fb01960e2719
+  importGraph      10930f8138f0462dbd744a91fc03a16fae0e046f
+  proofwidgets     4c70ac059693669e5756e32a7a94b57ee1e99dc5
+  aesop            75d936c7af167cc93fac0d31237682fc2204591d
+  Qq               786b7acdca7eb4e9c76c5d1d5bd810e7e5c56334
+  batteries        ed9b316aabe389fec1ef43c3326ab48c7e59be42
+  Cli              2842b9871b04862f944c032e34052cb9448ccb71
+  Build method: `lake build` in the package directory, with each .lake/packages/<pkg> a symlink to
+  an existing local checkout at the identical manifest revisions (no Mathlib download, no
+  `lake update`). .lake/build was deleted before the final build, so every .olean of the package was
+  produced by 4.35.0-rc2 from the current sources (every project module "Built", none "Replayed").
+
+BUILD RESULT (final `lake build`, all defaultTargets): Build completed successfully (8958 jobs).
+  ⚠ [8931/8958] Built SalemReciprocal (5.0s)
+  ⚠ [8933/8958] Built Challenge (6.1s)
+  ℹ [8935/8958] Built PdtPisotBoundary (6.3s)
+  ⚠ [8941/8958] Built PdtSalemCircle (7.9s)
+  ⚠ [8943/8958] Built PdtSalemArith (6.1s)
+  ⚠ [8947/8958] Built PdtSalemMinus (6.8s)
+  ⚠ [8949/8958] Built PdtSalemEndgame (5.8s)
+  ⚠ [8951/8958] Built PdtSalemQuadUnit (11s)
+  ℹ [8955/8958] Built SalemRate (7.8s)
+  ℹ [8957/8958] Built Solution (5.6s)
+  (modules without a status line printed no messages. The warnings are linter suggestions and
+  deprecations in the carried modules, and the six `declaration uses sorry` placeholders in
+  Challenge. The info lines are #print axioms audits.)
+
+VERSION 2 CHANGES (relative to version 1, 887be76)
+  PdtPisotLadder, PdtSalemCircle, PdtSalemArith, PdtSalemMinus, PdtSalemEndgame, PdtSalemQuadUnit,
+  SalemPisot: identical to 887be76 apart from the module-system header (`module`, `public import`,
+  `@[expose] public section`); checked by diff with the header lines removed: 0 differing lines.
+  No proof repair was forced in them by the toolchain; no docstring was edited.
+  PdtSalemFamily, PdtPisotBoundary, PdtSalemPlasticPattern: carried from
+  stalex444/mahler-minimizer-compositum (PALOMAR-2026-09-01-000005; the three files are identical at
+  84b364a and ab5420b). Retained declarations identical, with: module docstrings edited;
+  PdtSalemFamily's unused final section (on a polynomial not used here) removed; the
+  corresponding half of PdtPisotBoundary (quartic_conj_norm_gt_one, pisot_boundary_dichotomy)
+  removed; PdtSalemPlasticPattern's Qmap_of_mirror renamed
+  Qmap_of_reflect (hypothesis renamed hrefl). PdtSalemMinus is version 1's file (that entry revised
+  its own copy in its version 3).
+  SalemReciprocal     NEW — the dichotomy of statement (4) (namespace SalemRate), ported from Lean
+                      4.31.0 of the author's development. PROOF REPAIR FORCED BY THE TOOLCHAIN:
+                      Polynomial.revAt is now an embedding built from revAtFun, so coefficient
+                      computations in quadratic_caveat use revAt_le / revAt_eq_self_of_lt in place
+                      of unfolding revAt; statements unchanged.
+  SalemRate           NEW — written on Lean 4.35.0-rc2: the root-perturbation theorems rate_core and
+                      rate_of_roots, two_ladders, the general rate theorem salem_rate (statement 5),
+                      and the E_m lemmas cubic_reverse, cubic_minus_eval, chi_eq_cubic_minus,
+                      chi_root_unique, mu_isSalem, mu_rate (mu_rate calls salem_rate).
+  Challenge           statements (1)-(3) with their docstrings byte-identical to 887be76 (the whole
+                      v1 block from `namespace SalemTheorem` to the third `sorry` occurs verbatim);
+                      module-system header; opening comment rewritten for version 2; statements
+                      (4) and (5), definitions coxE and lambdaE, and statement (6) appended.
+  Solution            proofs of (1)-(3) as in version 1; the two definitions repeated verbatim;
+                      bridges lambdaE (k + 10) = SalemFamily.mu rho k and coxE (k + 10) = chi (k + 7);
+                      (4) from SalemReciprocal, (5) = SalemRate.salem_rate, (6) from (5) via
+                      SalemRate.mu_rate, SalemRate.chi_root_unique and SalemRate.mu_isSalem.
+  lakefile.toml       Mathlib by git URL at 0653561; lean_libs and default targets for the modules.
+  comparator.json     three names appended to version 1's three.
+  .github/workflows/palomar-preflight.yml   copied from stalex444/mahler-minimizer-compositum @ ab5420b
+                      (pipeline 046554302064b2c83c2b924bea6db87fc5900c68), request_id salemrate001.
+
+COMPARED STATEMENTS: 6 (comparator.json); permitted axioms propext, Quot.sound, Classical.choice
+#print axioms (Solution.lean, final build):
+  'SalemTheorem.salem_theorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'SalemTheorem.salem_construction_two_sided' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'SalemTheorem.salem_quadratic_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'SalemTheorem.pisot_salem_dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'SalemTheorem.salem_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'SalemTheorem.rate_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+STATEMENT IDENTITY CHECK: two check files (kept outside the package), one importing Challenge and one
+importing Solution, print for each of the 6 comparator names and the 2 definitions the name, the
+levelParams and the full elaborated type, and for the definitions the value; and every SalemTheorem
+auxiliary of the definitions. The two outputs are identical line for line; the only extra line is in
+Solution, the equation lemma coxE.eq_1 generated by `rw [coxE]`.
+Result: 6/6 compared statements elaborate to identical types; the 2 definitions are identical.
+
+SORRY COUNT (non-comment lines): Challenge.lean 6 (one placeholder per compared statement); all other
+  .lean files: 0
+NATIVE_DECIDE COUNT: 0 (all files)
+axiom/opaque/admit/implemented_by/@[extern] declarations: 0
+
+FILES (sha256  lines  name) — every .lean file, comparator.json, lakefile.toml, lake-manifest.json,
+lean-toolchain, LICENSE, README.md, formalization.yaml, .gitignore and the preflight workflow
+(BUILD.txt cannot hash itself)
+  cdda3d1ac23ceb25cfdf02d99eb9a0f20ae319485221740e92bf972a56100082    348  Challenge.lean
+  abcd56107598f65ca2d65a144b17108e5678a201def98a7d916a8f3d8a00f4e1     77  PdtPisotBoundary.lean
+  afb253a660e5f9fdd177beb5e38eaba134c35fdad280f120523313c829897053    481  PdtPisotLadder.lean
+  d050b49db1d036f565183282b2ce597c787f5fbbd246346caa82a2b9191a6b15    402  PdtSalemArith.lean
+  fc551a1d72f3639f3640b3ae81fb79b1db5f70a32e63e6ecf9cb752a97a5da90    907  PdtSalemCircle.lean
+  225b80d166f0ed0032b5c8431b6495ee50e2c5f4b977981197e957578b8bd212    769  PdtSalemEndgame.lean
+  923953bf2c10a6a6d25ff730514f41de8a0c6ad7bea8bcf74fe9499bf26846f2    424  PdtSalemFamily.lean
+  1658894aff5c7c7fc8ca3997420d387b3e5df34bc9828bb800e4989dc59b5542    697  PdtSalemMinus.lean
+  5e4d57aaa757a72e7195f8eda67d1c224e123283e4ccde9e5b9ee3886400a1f4    249  PdtSalemPlasticPattern.lean
+  a34e47f6777753abd09df700d50fd5f3b024750d8ff604c5b770a1e4d7e0d6be   1264  PdtSalemQuadUnit.lean
+  18fac5e06af9b88a0bb8a7fc70f1ab8816941231a7b5aad043d8e4bef99f16b4    552  SalemPisot.lean
+  8361dda14185412de4f21554caaa0c27eac80d0a7bb0090587fdbaf6051adcf9    575  SalemRate.lean
+  ed8fcfefa0812d418acb2dd7b5b3b45658c3bb089f8e162d6f3cd398b3ce3ae2    254  SalemReciprocal.lean
+  4e77ba496c8850c6bb1c269cd953224888336713d8e4e66500bdd9b38bf113b2    286  Solution.lean
+  a3f8ae74f7bddc048b58815d97c2615c1054d6b94e19847f1efcd19dfe4cf9ee     17  comparator.json
+  dd18ef876655d3c468c8751ee125ad2c099b9f15044bb43e960d597cd7a5bae9     49  lakefile.toml
+  a63f18db47c5c66c3b74f30887ef9bf542c182a8f824b1486096fbd332a54813    116  lake-manifest.json
+  8dc8d6f560141069d9073e370611716ef77ada0da8ffa37e2149f44b2e63ac7a      1  lean-toolchain
+  d32be532ae3b0129081943d5ba0140833d203720b69e21bc64c735160db351cb     21  LICENSE
+  0e0526175fc967d2582d132cde81e6a8a3704d1e0a4b0c0f241739e927945286    421  README.md
+  a9725bf10653b32a23632b8b59d017c5a3afd07a9f6a37ec693b44a6c418ad3b   1050  formalization.yaml
+  b3ad09fc93f83fdbd0bee771258dd4a58d3798fd7e6048611dde5a804bb43f1e      1  .gitignore
+  caac1813ed36a7c330a5908f22c7e64e166c8f4f437a1b109c0850955877e210     26  .github/workflows/palomar-preflight.yml

@@ -1,11 +1,13 @@
-import Mathlib
-import PdtPisotLadder
-import PdtSalemCircle
-import PdtSalemArith
-import PdtSalemMinus
-import PdtSalemEndgame
-import PdtSalemQuadUnit
+module
+public import Mathlib
+public import PdtPisotLadder
+public import PdtSalemCircle
+public import PdtSalemArith
+public import PdtSalemMinus
+public import PdtSalemEndgame
+public import PdtSalemQuadUnit
 
+@[expose] public section
 /-!
 # SalemPisot — Salem's theorem for Pisot numbers, and the two
 constructions with their family roots exposed

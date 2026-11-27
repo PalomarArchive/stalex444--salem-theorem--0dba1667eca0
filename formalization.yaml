@@ -1,112 +1,96 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
 version: "v0.4"
-# Review status: self-assessed by the author. An automated review pass
-# (AI-assisted, under the author's direction) preceded the comparison
-# surface, and a four-part audit of the surface (mathematical fidelity,
-# kernel integrity, metadata and citations, repository prose) was
-# performed on 2026-09-01 and its findings resolved; see the review
-# block below.
+# Review status: self-assessed by the author. VERSION 2 of the
+# registered entry PALOMAR-2026-09-02-000003 (version 1: three compared
+# theorems at Lean 4.31.0 / Mathlib fabf563a, commit 887be76,
+# registered 2026-09-02). Version 2 keeps the three, textually
+# unchanged, on Lean 4.35.0-rc2 / Mathlib 0653561, and adds three
+# (statement 4, the classical reciprocal/Pisot dichotomy; statement 5,
+# the rate of approach along Salem's construction for every pattern
+# polynomial; statement 6, its instance at the plastic number with the
+# explicit constant).
 
 project:
-  name: "Salem's theorem: every Pisot number is a two-sided limit of Salem numbers"
+  name: "Salem's theorem: every Pisot number is a two-sided limit of Salem numbers, with the rate of approach"
   description: >-
     Kernel-checked Salem's theorem — every Pisot number is a limit point
     of Salem numbers from both sides (R. Salem, Algebraic Numbers and
     Fourier Analysis, D. C. Heath, 1963, Ch. III, Theorem IV, p. 30;
     origin R. Salem, Duke Math. J. 12 (1945)) — with both of Salem's
-    constructions, each stated as a construction. Three compared
-    statements carry the surface. (1) salem_theorem — the theorem for
-    Pisot numbers: a real algebraic integer alpha > 1 every other
-    complex root of whose minimal polynomial has modulus < 1 (spelled
-    as 1 < alpha, IsIntegral Z alpha, and every z in
-    (minpoly Q alpha).aroots C other than alpha has norm < 1 — the
-    spelling of the Pisot predicate in
-    google-deepmind/formal-conjectures, inlined) has, for every
-    eps > 0, a Salem number in (alpha - eps, alpha) and one in
+    constructions, each stated as a construction, and (version 2) the
+    rate at which the Salem numbers of the construction approach the
+    Pisot number, with an explicit leading coefficient. Six compared
+    statements. (1) salem_theorem — for a real algebraic integer
+    alpha > 1 every other complex root of whose minimal polynomial has
+    modulus < 1 (the formal-conjectures IsPisot spelling, inlined), and
+    every eps > 0, a Salem number in (alpha - eps, alpha) and one in
     (alpha, alpha + eps). (2) salem_construction_two_sided — Salem's
-    main construction z^m P(z) ± z^p P(1/z) with its family root in
-    the conclusion: for the pattern data of a monic integer polynomial
-    P (one real root alpha > 1, every other complex root strictly
-    inside the unit circle, conjugation-closed) under the nondegeneracy
-    P(1/alpha) != 0 — a proviso that on the pattern domain is strictly STRONGER than Boyd's — coinciding, when P is the minimal polynomial, with Boyd's "provided P is
-    not a reciprocal quadratic" (Math. Comp. 32 (1978), p. 1252,
-    eq. (26)) and with the reason clause of Salem's, "so that Q and P
-    will not be identical" (Salem's stated hypothesis, "theta not a
-    quadratic unit", is stronger; fidelity (g)) — there is a sign
-    e = ±1, the sign of P(1/alpha), such that for every eps > 0 some
-    X^m P + e P.reverse with m >= 2 has a Salem root in
-    (alpha - eps, alpha) and some X^m P - e P.reverse with m >= 2 has a
-    Salem root in (alpha, alpha + eps); P.reverse is z^p P(1/z),
-    p = deg P. (3) salem_quadratic_unit — the excluded case, Salem's
-    second construction (1963, p. 31) with its family root in the
-    conclusion: for the reciprocal quadratic Pisot units
-    alpha^2 = r alpha - 1, r >= 3 an integer, and every eps > 0, some
-    (X^2 - rX + 1)(X^{2m} + 1) + X^{m+1} with m >= 1 has a Salem root
-    in (alpha - eps, alpha) and some (X^2 - rX + 1)(X^{2m} + 1) - X^{m+1}
-    with m >= 1 has a Salem root in (alpha, alpha + eps) — the
-    Chebyshev family (x - r) T_m(x) ∓ 1 pulled back through
-    x = y + 1/y. Statement (1) is the theorem; (2) and (3) each carry
-    their construction and neither follows from (1), their conclusions
-    naming a root of a specific polynomial; Boyd's "for all
-    sufficiently large m" is NOT stated — (2) and (3) assert, per eps,
-    the existence of some index m. A Salem number is spelled by Salem's
-    definition of the class T (1963, p. 26): a real algebraic integer
-    tau > 1 all of whose other conjugates lie in the closed unit disk,
-    at least one on the unit circle — with the clause that 1/tau is a
-    conjugate stated explicitly. Classically that clause and "degree at
-    least 4" are consequences (Salem 1963, p. 26; Smyth 2015, Lemma 1);
-    the equivalence is NOT formalized here, and the formal predicate is
-    the stronger conjunction, which is the CONCLUSION of every compared
-    statement — nothing is assumed of it. THE ROUTE: (1) is transported
-    from a pattern-form theorem in the proof modules
-    (salem_theorem_full), stated for any monic integer polynomial with
-    the pattern data — a larger index set than the Pisot numbers (X^k
-    times a minimal polynomial has the pattern) but equivalent in
-    content, since the large root of any pattern polynomial is itself a
-    Pisot number — through the bridge that the minimal polynomial over
-    Z of a Pisot number carries the pattern data (the Gauss step: the
-    minimal polynomial over Q is the rational image of the one over Z,
-    since Z is integrally closed; separability of the irreducible
-    minimal polynomial in characteristic zero; conjugation-invariance
-    of integer coefficients). The pattern-form theorem splits on
-    P(1/alpha) = 0: the nonzero branch is the assembly
-    PdtSalemEndgame.salem_two_sided; the zero branch reduces to
-    PdtSalemQuadUnit.salem_two_sided_quad_unit by a supporting lemma
-    (reciprocal_quadratic_of_inv_root: a pattern polynomial vanishing
-    at 1/alpha forces alpha^2 = r alpha - 1 with r >= 3 — the
-    elementary "reciprocal Pisot implies quadratic", McKee–Smyth 2012,
-    Lemma 6.2). Those two assemblies discard the index and the family;
-    (2) and (3) are the same assemblies re-run in the bridge module
-    SalemPisot with both kept. The book runs Case 1 under the proviso
-    and handles the quadratic units in Case 2; the kernel unifies both
-    cases in a single statement with no nondegeneracy hypothesis — a
-    presentational unification of Salem's own two cases, not a
-    mathematical strengthening of the theorem, which has no gap. The
-    proofs use no argument principle and no Rouché theorem: the circle
-    counts (m + p - 2 unimodular roots for the plus family
-    z^m P + z^p P(1/z) with p = deg P, m + p - 3 plus the root z = 1
-    for the minus family, 2m for the quadratic-unit family) are
-    intermediate-value arguments on explicit real phases; the
-    trichotomy (every root unimodular or in {tau, 1/tau}) is a multiset
-    squeeze against the degree; Salem-ness is an arithmetic certificate
-    (the minimal polynomial divides the family; the Gauss step excludes
-    degrees 1 and 2 and forces 1/tau a conjugate), with the integer
-    degeneracies tau in Z and tau + 1/tau in Z discharged by finiteness
-    along the ladders, or directly for the quadratic-unit family. NOT
-    formalized: the equivalence of the Salem-number definitions
-    (above); Boyd's converse (Boyd 1977: every Salem number arises from
-    the construction); Salem 1944 (the Pisot numbers form a closed
-    set); any rate of approach; Boyd's "for all sufficiently large m".
-    As of the 2026-09-01 sweep (Mathlib at the pin and
-    at master, Loogle, the Isabelle AFP at title/abstract/filename
-    level, Coq, HOL Light, Metamath, arXiv; GitHub native code search
-    and Mizar not run) the entry is not aware of a prior formalization
-    of Salem's theorem or of Salem numbers in any surveyed prover
-    ecosystem; the one adjacent hit is the IsPisot definition in
-    google-deepmind/formal-conjectures (the definition and the
-    golden-ratio instance; no Salem numbers), whose spelling the
-    compared statement adopts. Axioms on every compared theorem:
-    propext, Classical.choice, Quot.sound, audited in-build.
+    main construction z^m P(z) ± z^p P(1/z) with its family root in the
+    conclusion, under the nondegeneracy P(1/alpha) != 0 (on the pattern
+    domain strictly stronger than Boyd's proviso "P is not a reciprocal
+    quadratic", with which it coincides when P is the minimal
+    polynomial). (3) salem_quadratic_unit — Salem's second
+    construction, the Chebyshev family for the reciprocal quadratic
+    units, with its family root. These three are version 1's, textually
+    unchanged. (4) pisot_salem_dichotomy — the classical dichotomy
+    behind Salem's definition of the class T (Smyth 2015, Lemma 1,
+    after Salem 1963, p. 26; Hironaka 2006, Section 3.3): a monic,
+    Q-irreducible integer polynomial of degree >= 3 with a real root
+    lambda > 1 and every other complex root in the closed unit disk is
+    reciprocal iff it has a root on the unit circle, and non-reciprocal
+    iff every other root is strictly inside (lambda Pisot); the degree
+    hypothesis cannot be dropped (X^2 - 3X + 1, the smallest member of
+    the reciprocal Pisot family X^2 - aX + 1, a >= 3). (5) salem_rate —
+    under the hypotheses of (2), with P* = P.reverse and e = ±1 the sign
+    of P(1/alpha): P'(alpha) > 0; for every real c, every sequence
+    lambda_n -> alpha of roots of X^n P + c P* satisfies
+    (alpha - lambda_n) alpha^n -> c P*(alpha)/P'(alpha) (the coefficient
+    carries the construction's own sign c, not -c; the limit has the
+    sign of c P(1/alpha)); and for all n >= N the two
+    ladders of Salem's construction exist as Salem roots
+    lambda-_n < alpha of X^n P + e P* (increasing) and lambda+_n > alpha
+    of X^n P - e P* (decreasing), both tending to alpha, with
+    (alpha - lambda-_n) alpha^n -> e P*(alpha)/P'(alpha) > 0 and
+    (alpha - lambda+_n) alpha^n -> -e P*(alpha)/P'(alpha). (6) rate_law
+    — the instance of (5) at P = X^3 - X - 1, c = -1, rho the real root
+    (the smallest Pisot number; Siegel 1944): with coxE m =
+    X^(m-2)(X^3 - X - 1) + (X^3 + X^2 - 1), which is (X - 1) times the
+    Coxeter polynomial of E_m (Gross-Hironaka-McMullen 2009, Cor. 4.3),
+    and lambdaE m the supremum of its real roots > 1: for every m >= 10,
+    lambdaE m is a root of coxE m, lies below rho, is the only real root
+    > 1, and is a Salem number; (rho - lambdaE m) rho^m ->
+    (rho + 1)^2/(3 rho^2 - 1) = 1.2672400139...; and the error ratio
+    (rho - lambdaE (m+1))/(rho - lambdaE m) -> rho^(-1). RESEARCH
+    INTEREST: a quantitative form of Salem's two-sided approximation —
+    a reusable root-perturbation theorem with an explicit leading
+    coefficient, proved along both of Salem's ladders for every pattern
+    polynomial, and applied to the E_m Coxeter family. The mechanism is
+    in print: Hironaka 2006, proof of Theorem 13, p. 507, prints the
+    exact identity behind (5) (exact for t^n P - P*; a factor -1 for
+    t^n P + P*); Boyd-Mossinghoff 2005, p. 412, state geometric
+    convergence of Salem-Boyd sequences and specialize it to
+    x^3 - x - 1 with a leading-term asymptotic (coefficient as retrieved
+    lacking the factor |f*(rho)| = rho^4); McMullen 2002, Theorem 7.4, gives the E_m limit from
+    below. The contribution is the kernel-checked theorem: the rate (5)
+    along both of Salem's ladders for every pattern polynomial, with
+    Boyd's 'for all sufficiently large m' (which version 1 did not
+    state), and its E_m instance (6). The closed constant
+    (rho + 1)^2/(3 rho^2 - 1) was not located as a displayed formula in
+    the classical sources checked; it is, however, the correct
+    coefficient of the Boyd-Mossinghoff asymptotic for the companion
+    branch, and the Oo 2026 preprint tabulates values consistent with
+    it; its priority is not claimed in either direction. Audience:
+    formalized number theory; Mahler measure and Salem/Pisot
+    arithmetic; Coxeter spectral theory. The compared surface uses
+    Mathlib vocabulary and two short definitions made in the Challenge
+    in Mathlib terms (coxE, lambdaE); the statements prove what the
+    definitions are meant to be. NOT formalized: the identification of
+    coxE m with the Coxeter polynomial (cited; kernel-checked in
+    PALOMAR-2026-09-01-000005), an explicit onset N in (5) for general
+    P, Boyd's converse, Salem 1944 (S closed), Siegel's minimality of
+    rho, and the equivalence of the Salem-number definitions. Axioms on
+    every compared theorem: propext, Classical.choice, Quot.sound,
+    audited in-build.
   authors:
     - "Stephanie Alexander"
   license: "MIT"
@@ -115,7 +99,7 @@ project:
 
 classification:
   arxiv: ["math.NT"]
-  msc2020: ["11R06", "11R04"]
+  msc2020: ["11R06", "11R04", "20F55"]
 
 sources:
   - title: "Algebraic Numbers and Fourier Analysis"
@@ -151,6 +135,11 @@ sources:
       spelling and is NOT formalized. The attribution is to the 1963
       monograph for the statement "Theorem IV" and to Salem 1945 for
       the origin; "Theorem IV" is never attached to the 1945 paper.
+      Version 2: an outside prior-art audit (2026-11-27) inspected
+      pp. 30-31 again as page images: the two-sided construction and
+      the limit are there, proved with a shrinking bracket; no rate
+      coefficient is printed. Compared statement (5) adds that rate to
+      Case 1.
     license: "unknown"
     author_endorsement: "n/a"
   - title: "Power series with integral coefficients"
@@ -204,7 +193,7 @@ sources:
       and some m >= 2 a Salem root of X^m P - e P.reverse above. Boyd's
       "for all sufficiently large m" is NOT stated: it lives in the
       proof modules as the ladders (below, PdtPisotLadder; above, the
-      sInf mirror in PdtSalemEndgame), and the compared statement
+      sInf counterpart in PdtSalemEndgame), and the compared statement
       asserts, per epsilon, the existence of some m. Also cited for its
       introduction's statement of the open closure conjectures on
       S union T (not addressed here).
@@ -389,12 +378,183 @@ sources:
       conjecture; not formalized.
     license: "unknown"
     author_endorsement: "n/a"
+  - title: "Salem-Boyd sequences and Hopf plumbing"
+    authors:
+      - "Eriko Hironaka"
+    id: "Osaka Journal of Mathematics 43 (2006), no. 3, 497-516; Section 3.1, Theorem 13 and its proof (p. 507), Proposition 15 (p. 510)"
+    # Read 2026-11-27 (Osaka University institutional-repository
+    # version of record; arXiv math/0506602v1 has the same numbering);
+    # p. 507 checked as a page image. DOI 10.18910/8978.
+    type: "article"
+    location: "https://doi.org/10.18910/8978"
+    relationship: "adapts"
+    note: >-
+      THE GENERAL RATE IDENTITY. Hironaka's setting (Section 3.1,
+      p. 505) is the Salem-Boyd sequence Q±_n(t) = t^n P(t) ± P*(t),
+      P*(t) = t^d P(1/t), which is Salem's construction. In the proof of
+      her Theorem 13 (p. 507) she writes alpha_i^(n) - alpha_i =
+      (1/alpha_i^(n))^n R_n, where R_n = P*(alpha_i^(n)) divided by
+      P_1(alpha_i^(n)) times the product of the differences to the
+      other large roots, with R_n tending to a nonzero constant. Her
+      text defines P_1 as "the largest degree monic integer factor of
+      P(x) with no roots outside C"; for an irreducible P with one
+      large root that factor is 1, and the identity holds with P_1 read
+      as the full cofactor P/(X - alpha). Compared statement (5) is
+      proved through that reading: P = (X - alpha) G, G(alpha) =
+      P'(alpha), and a root lambda_n of X^n P + c P* satisfies
+      (alpha - lambda_n) lambda_n^n G(lambda_n) = c P*(lambda_n). She uses the identity for the
+      argument of alpha_i^(n) - alpha_i (the theorem's statement) and
+      does not state the modulus asymptotic. SIGN: as printed, with no
+      construction sign, the identity is exact for t^n P - P*; for
+      t^n P + P* the right side takes a factor -1 (checked at 60 digits
+      for P = x^3 - x - 1, n = 20, 40, 80: the ratio is +1 for the minus
+      and -1 for the plus construction), so that for X^n P + c P*,
+      (alpha - lambda_n) alpha^n -> c P*(alpha)/P'(alpha): the
+      coefficient carries the construction's own sign c (not -c), and
+      the limit has the sign of c P(1/alpha). Passing to the limit needs an a-priori bound
+      lambda_n >= a > 1 (then n (alpha - lambda_n) -> 0 and
+      (alpha/lambda_n)^n -> 1); no proof of this step was located in the
+      sources opened (Boyd-Mossinghoff 2005 state the resulting
+      asymptotic at x^3 - x - 1); the kernel proves it (rate_core). For the E_m
+      polynomial (the minus case, P = X^3 - X - 1,
+      P* = -(X^3 + X^2 - 1)), her identity reads, with P_1 read as the
+      cofactor P/(X - rho) = X^2 + rho X + rho^2 - 1,
+      lambda_m - rho = lambda_m^(-(m-2)) P*(lambda_m)/P_1(lambda_m);
+      her text's P_1, the largest integer factor with no roots outside
+      the circle, is 1 for the irreducible x^3 - x - 1, and the identity
+      requires the full cofactor. Proposition 15 (p. 510), which she
+      attributes to Boyd 1977, pp. 320-321, gives the onset
+      (n >= 8 here, i.e. m >= 10) and the monotonicity (increasing,
+      from below) of the sequence; cited secondarily, Boyd's text not
+      read. Section 3.3 (p. 509) states the one-exterior-root
+      Salem/Pisot classification with the reciprocal quadratic
+      exception, cited for compared statement (4).
+    license: "unknown"
+    author_endorsement: "n/a"
+  - title: "Cyclotomic factors of Coxeter polynomials"
+    authors:
+      - "Benedict H. Gross"
+      - "Eriko Hironaka"
+      - "Curtis T. McMullen"
+    id: "Journal of Number Theory 129 (2009), no. 5, 1034-1043; introduction and Corollary 4.3"
+    # Read 2026-11-27 (author manuscript). DOI 10.1016/j.jnt.2008.09.021.
+    type: "article"
+    location: "https://doi.org/10.1016/j.jnt.2008.09.021"
+    relationship: "background"
+    note: >-
+      The E_n identity E_n(x) = (x^(n-2) Q(x) + R(x))/(x - 1), with
+      Q = x^3 - x - 1 and R = x^3 + x^2 - 1 (introduction and
+      Corollary 4.3), and the Salem roots of E_n for n >= 10. It
+      identifies the polynomial coxE m of compared statement (6) with
+      (X - 1) times the Coxeter polynomial of E_m. That identification
+      is cited here, not formalized in this entry: statement (6) is
+      about the polynomial coxE m as written. It is
+      kernel-checked in the registered entry PALOMAR-2026-09-01-000005,
+      statement (18).
+    license: "unknown"
+    author_endorsement: "n/a"
+  - title: "Coxeter groups, Salem numbers and the Hilbert metric"
+    authors:
+      - "Curtis T. McMullen"
+    id: "Publications Mathématiques de l'IHÉS 95 (2002), 151-183; Theorem 7.4, p. 178"
+    # Read 2026-11-27 (Numdam, PMIHES_2002__95__151_0).
+    type: "article"
+    location: "http://www.numdam.org/item/PMIHES_2002__95__151_0/"
+    relationship: "background"
+    note: >-
+      Theorem 7.4: the spectral radii of the Coxeter elements of the
+      Y_{2,3,n} (= E_{n+3}) diagrams increase to the smallest Pisot
+      number, "from below". It gives the limit and the direction, with
+      no rate. Context for compared statement (6), which is a
+      quantitative form of it; not formalized from this text.
+    license: "unknown"
+    author_endorsement: "n/a"
+  - title: "Small limit points of Mahler's measure"
+    authors:
+      - "David W. Boyd"
+      - "Michael J. Mossinghoff"
+    id: "Experimental Mathematics 14 (2005), no. 4, 403-414; end of Section 6, p. 412"
+    # Read 2026-11-27 by the outside prior-art audit (author-uploaded
+    # full text and its HTML extract); the page was not inspected as an
+    # image. DOI 10.1080/10586458.2005.10128936.
+    type: "article"
+    location: "https://doi.org/10.1080/10586458.2005.10128936"
+    relationship: "background"
+    note: >-
+      GEOMETRIC RATE AND LEADING-TERM ASYMPTOTIC, IN PRINT. For the
+      family y f(x) + f*(x) they state
+      that the Salem-Boyd roots converge geometrically, with base set by
+      the exterior root of f, attribute the construction to Salem 1945,
+      and specialize to f = x^3 - x - 1 (the plus branch, approaching
+      from above) with a leading-term asymptotic
+      |theta_n - theta_0| ~ 1/(|f'(theta_0)| theta_0^n) (as retrieved;
+      the page was not inspected as an image; coefficient lacking the
+      factor |f*(rho)| = rho^4). So geometric convergence at the plastic
+      number, with decay base 1/rho, and its leading-term asymptotic are
+      already in print; compared statements (5) and (6) do not claim
+      them. For that family the coefficient is
+      |f*(theta_0)|/f'(theta_0) = rho^4/(3 rho^2 - 1), which at the
+      matched index m = n + 2 is the constant of statement (6); the
+      retrieved display lacks the factor rho^4, either a misprint or an
+      extraction loss, not resolved here. Nothing of this paper is formalized.
+    license: "unknown"
+    author_endorsement: "n/a"
+  - title: "On Lehmer's Conjecture and the E10 Lattice: Loxodromic Isometries, Lorentzian Manifolds, and the Universal Mahler Gap"
+    authors:
+      - "Myo Oo"
+    id: "Preprint dated 7 November 2026 (self-posted; AI systems listed as coauthors); Theorem 2.1"
+    # Located 2026-11-27 by the outside prior-art audit: author-posted
+    # prose and a table were read; the displayed equation of Theorem 2.1
+    # was missing from the accessible extraction, and the linked deposit
+    # could not be verified. No peer-review status was established.
+    type: "preprint"
+    location: "https://www.academia.edu/180490557/On_Lehmers_Conjecture_and_the_E10_Lattice_Loxodromic_Isometries_Lorentzian_Manifolds_and_the_Universal_Mahler_Gap"
+    relationship: "background"
+    note: >-
+      A SAME-FAMILY LEAD WHOSE EQUATION COULD NOT BE VERIFIED. The
+      preprint advertises an asymptotic at the plastic number for the
+      E_N family (Theorem 2.1); its rounded table values are consistent
+      with the constant of compared statement (6) under the index shift
+      m = N - 2, but the displayed equation itself was not available.
+      Recorded so that priority is not claimed in either direction;
+      nothing of it is used.
+    license: "unknown"
+    author_endorsement: "n/a"
+  - title: "Algebraic integers whose conjugates lie in the unit circle"
+    authors:
+      - "Carl Ludwig Siegel"
+    id: "Duke Mathematical Journal 11 (1944), no. 3, 597-602"
+    type: "article"
+    location: "https://doi.org/10.1215/S0012-7094-44-01152-X"
+    relationship: "background"
+    note: >-
+      The real root rho of x^3 - x - 1 is the smallest Pisot number.
+      Cited to place rho; not formalized, and no compared statement
+      depends on minimality.
+    license: "unknown"
+    author_endorsement: "n/a"
+  - title: "On the product of the conjugates outside the unit circle of an algebraic integer"
+    authors:
+      - "Christopher J. Smyth"
+    id: "Bulletin of the London Mathematical Society 3 (1971), no. 2, 169-175"
+    type: "article"
+    location: "https://doi.org/10.1112/blms/3.2.169"
+    relationship: "background"
+    note: >-
+      Smyth's theorem: M(P) >= rho for every non-reciprocal integer
+      polynomial P with nonzero constant term. Related work at the same number, on the
+      same reciprocal/non-reciprocal divide as compared statement (4).
+      Kernel-checked in the registered entry PALOMAR-2026-11-20-000002;
+      nothing of it is used here.
+    license: "unknown"
+    author_endorsement: "n/a"
 
 related_formalizations:
   - id: "https://github.com/leanprover-community/mathlib4 (Mathlib/FieldTheory/Minpoly/IsIntegrallyClosed.lean; Mathlib/FieldTheory/Separable.lean; Mathlib/Algebra/Polynomial/Splits.lean; Mathlib/Analysis/SpecialFunctions/Complex/Arg.lean; Mathlib/Topology/Order/IntermediateValue.lean)"
     relationship: "builds-on"
     note: >-
-      An accounting of what is consumed, at the pin fabf563a: the
+      An accounting of what is consumed (version 1 at the pin fabf563a;
+      version 2 at the pin 065356127b1d): the
       minimal-polynomial API (minpoly.dvd, minpoly.irreducible, and the
       Gauss step minpoly.isIntegrallyClosed_eq_field_fractions'),
       separability and nodup roots in characteristic zero, the
@@ -424,67 +584,97 @@ related_formalizations:
     relationship: "other"
     note: >-
       This repository is the complete, self-contained proof development
-      for the compared statements: the six proof modules
+      for the compared statements: the six proof modules of version 1
       (PdtPisotLadder, PdtSalemCircle, PdtSalemArith, PdtSalemMinus,
-      PdtSalemEndgame, PdtSalemQuadUnit) and the bridge module
-      SalemPisot build here with the pinned toolchain and import
-      nothing but Mathlib and each other. The Pdt
-      file prefix and the PDT namespace are the naming conventions of
-      the author's larger Lean development; no external module is
-      imported and no result depends on anything outside this
-      repository.
+      PdtSalemEndgame, PdtSalemQuadUnit), the bridge module SalemPisot,
+      the three modules carried from PALOMAR-2026-09-01-000005
+      (PdtSalemFamily, PdtPisotBoundary, PdtSalemPlasticPattern) and the
+      two new version-2 modules (SalemReciprocal, SalemRate) build here
+      with the pinned toolchain and import nothing but Mathlib and each
+      other. The Pdt file prefix and the PDT namespace are the naming
+      conventions of the version-1 modules and of the carried modules,
+      kept so that their declarations are unchanged; the new modules use
+      the namespace SalemRate. No external module is imported and no
+      result depends on anything outside this repository.
+  - id: "https://github.com/stalex444/mahler-minimizer-compositum/tree/ab5420b (registered PALOMAR-2026-09-01-000005, version 3; the carried files are unchanged since version 2, 84b364a)"
+    relationship: "builds-on"
+    note: >-
+      The author's registered entry on the E_m Coxeter ladder at rho.
+      Three modules are carried from it: PdtSalemFamily (the ladder
+      roots mu_k as the supremum of a compact root set, their
+      monotonicity and their limit rho), PdtPisotBoundary (the non-real
+      roots of x^3 - x - 1 lie strictly inside the unit circle) and
+      PdtSalemPlasticPattern (the plastic pattern data). Their retained
+      declarations are identical to that entry's, with three changes:
+      module docstrings edited (to describe only the mathematics
+      formalized here); the unused section on a polynomial not used
+      here removed from PdtSalemFamily, and the corresponding half
+      (quartic_conj_norm_gt_one, pisot_boundary_dichotomy) removed from
+      PdtPisotBoundary; and one lemma renamed in PdtSalemPlasticPattern
+      (now Qmap_of_reflect, with its hypothesis renamed). Its
+      PdtIrreducible is no longer carried. PdtSalemMinus in this package
+      is version 1's file (that entry revised its copy in its version
+      3). That entry also kernel-checks the identification of coxE m
+      with (X - 1) times the Coxeter polynomial of E_m (its statement
+      (18)) and, with its statement (21), the uniqueness of the real
+      root > 1 in Coxeter-element form; statement (6) here proves the
+      uniqueness for coxE m directly.
+  - id: "https://github.com/stalex444/smyth-mahler-bound-rho/tree/41bc4f35 (registered PALOMAR-2026-11-20-000002)"
+    relationship: "other"
+    note: >-
+      Related registered work by the same author: Smyth's theorem,
+      M(P) >= rho for every non-reciprocal integer polynomial with
+      nonzero constant term. Same number, same reciprocal/non-reciprocal divide as
+      compared statement (4); no code is shared.
 
 status:
   scope: >-
-    Formalized, three compared theorems, hypotheses inline. (1)
-    salem_theorem — Salem's theorem for Pisot numbers (Pisot
-    hypothesis inline; Salem-number conclusion inline). (2)
-    salem_construction_two_sided — the main construction with its
-    family root: pattern data plus P(1/alpha) != 0, concluding a sign
-    e = ±1 (the sign of P(1/alpha)) and, per eps, a Salem root of some
-    X^m P + e P.reverse (m >= 2) below alpha and of some
-    X^m P - e P.reverse (m >= 2) above. (3) salem_quadratic_unit — the
-    reciprocal quadratic unit case with its family root:
-    alpha^2 = r alpha - 1, r >= 3, concluding, per eps, a Salem root of
-    some (X^2 - rX + 1)(X^{2m} + 1) + X^{m+1} (m >= 1) below alpha and
-    of some (X^2 - rX + 1)(X^{2m} + 1) - X^{m+1} (m >= 1) above.
-    Supporting, in the proof modules and the bridge module and not
-    compared: the pattern-form theorem salem_theorem_full (no
-    nondegeneracy hypothesis; stated over pattern polynomials,
-    equivalent in content to the Pisot-number form), the reduction
-    lemma reciprocal_quadratic_of_inv_root, the circle counts and
-    trichotomies (the trichotomy carries the side hypotheses 1 <= m and
-    3 <= m + p wherever it is stated), the arithmetic certificates, the
-    ladders, the module assemblies salem_two_sided and
-    salem_two_sided_quad_unit (which discard the index and the family),
-    the Pisot-number bridge pattern_of_pisot, and the root-keeping
-    halves exists_salem_below_root and exists_salem_above_root in
-    SalemPisot. NOT formalized: the equivalence of the
-    closed-disk-plus-reciprocity Salem-number spelling with the
-    reciprocal degree-at-least-4 definition (Salem 1963, p. 26; Smyth
-    2015, Lemma 1) — the formal predicate is the stronger conjunction
-    and is only ever a conclusion; Boyd's converse (Boyd 1977); Salem
-    1944 (S closed); any rate of approach of the Salem numbers to
-    alpha; Boyd's "for all sufficiently large m" (the compared
-    constructions assert some m per eps); Bertin et al. 1992 Theorem
-    6.4.1 as such (pinned only by pointer).
+    Formalized, six compared theorems, hypotheses inline. (1)-(3) are
+    version 1's, textually unchanged: salem_theorem (Salem's theorem for
+    Pisot numbers), salem_construction_two_sided (the main construction
+    with its family root) and salem_quadratic_unit (the reciprocal
+    quadratic unit case with its family root). (4)
+    pisot_salem_dichotomy — the reciprocal/Pisot dichotomy in degree
+    >= 3, with the degree-2 caveat X^2 - 3X + 1 as a third conjunct. (5)
+    salem_rate — the rate of approach along Salem's construction for
+    every pattern polynomial: P'(alpha) > 0; the rate law for every
+    sequence of roots of X^n P + c P* converging to alpha; and the two
+    ladders, as sequences of Salem numbers for all n >= N, monotone,
+    converging, each with its rate. (6) rate_law — lambdaE m (m >= 10)
+    is a root of coxE m below rho, the only real root > 1, and a Salem
+    number; (rho - lambdaE m) rho^m -> (rho + 1)^2/(3 rho^2 - 1); and
+    (rho - lambdaE (m+1))/(rho - lambdaE m) -> rho^(-1). Supporting and
+    not compared: everything listed for version 1 (the pattern-form
+    theorem salem_theorem_full, the reduction lemma
+    reciprocal_quadratic_of_inv_root, the circle counts and
+    trichotomies, the arithmetic certificates, the ladders and
+    assemblies, the bridges in SalemPisot); for version 2, the
+    root-perturbation theorems rate_core and rate_of_roots (for real
+    polynomials P, Q, a simple root alpha > 1 of P, and lambda_n -> alpha
+    with lambda_n^n P(lambda_n) + Q(lambda_n) = 0 eventually:
+    (alpha - lambda_n) alpha^n -> Q(alpha)/P'(alpha)), two_ladders, the
+    E_m lemmas cubic_reverse, chi_root_unique, mu_isSalem and mu_rate,
+    and the lemmas reciprocal_of_common_root, reciprocal_of_circle_root
+    and circle_root_of_reciprocal. NOT formalized: the equivalence of
+    the Salem-number spellings (Salem 1963, p. 26; Smyth 2015, Lemma 1);
+    Boyd's converse (Boyd 1977); Salem 1944 (S closed); Siegel 1944
+    (rho is the smallest Pisot number); Boyd's "for all sufficiently
+    large m" in (2) and (3) (it is stated for Case 1 in (5), with an
+    unspecified N); an explicit N in (5), or the onset
+    n >= d - 2P'(1)/P(1) + 1 of Boyd/Hironaka; the identification of
+    coxE m with the E_m Coxeter polynomial (cited); Bertin et al. 1992
+    Theorem 6.4.1 as such (pinned only by pointer).
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
   # Every compared theorem's #print axioms output (terminal, in-build,
   # in Solution.lean) is exactly [propext, Classical.choice,
-  # Quot.sound]; the same audit over all twenty top-level theorems of
-  # the six proof modules (the `theorem`-keyword declarations:
-  # PdtPisotLadder 2, PdtSalemCircle 3, PdtSalemArith 2, PdtSalemMinus
-  # 5, PdtSalemEndgame 2, PdtSalemQuadUnit 6) and over the nine
-  # declarations of the bridge module SalemPisot (five theorems, four
-  # lemmas) gives the same list (run 2026-09-01 at the pin). The
-  # Challenge module carries the three statements sorry-proved as the
-  # comparison surface; Solution proves all of them by transfer.
-  # sorry_count is over the proof development (the six proof modules,
-  # the bridge module SalemPisot, and Solution); the three Challenge
-  # placeholders are the comparison surface by construction and are
-  # the only `sorry` in the repository.
+  # Quot.sound]; version 1 audited 2026-09-01 at fabf563a, version 2
+  # re-elaborated 2026-11-27 on Lean 4.35.0-rc2 for all six
+  # (BUILD.txt). The Challenge module carries the six statements
+  # sorry-proved as the comparison surface; Solution proves all of them
+  # by transfer. sorry_count is over the proof development; the six
+  # Challenge placeholders are the only `sorry` in the repository.
 
 automation:
   methods:
@@ -495,31 +685,36 @@ automation:
         AI-assisted proof drafting and error-loop iteration against
         lake build, under the author's direction; every compared
         declaration kernel-checked and axiom-audited (#print axioms:
-        propext, Classical.choice, Quot.sound). The six proof modules
-        were developed in sequence against the pinned Mathlib — the
-        below-ladder, the circle count and trichotomy, the arithmetic
-        certificate, the minus family, the above-ladder with the
-        finiteness discharge and the assembly, the quadratic-unit
-        family with the reduction lemma and the full pattern-form
-        theorem — each closed against the compiler before the next was
-        begun; the Pisot-number bridge and the comparison surface
-        (Challenge/Solution) were then written and built green in this
-        repository, and after the audit of 2026-09-01 the two module
-        assemblies were re-run in the bridge module with the index and
-        the family root kept, so that compared statements (2) and (3)
-        carry their constructions.
+        propext, Classical.choice, Quot.sound). Version 1: the six proof
+        modules were developed in sequence against the pinned Mathlib,
+        each closed against the compiler before the next was begun; the
+        Pisot-number bridge and the comparison surface were then written
+        and built green, and after the audit of 2026-09-01 the two module
+        assemblies were re-run with the index and the family root kept.
+        Version 2: the dichotomy module was developed by the same kind
+        of AI-assisted proof loop on Lean 4.31.0 in the author's
+        development and ported to Lean 4.35.0-rc2 / Mathlib 0653561
+        together with version 1's modules; the general rate module
+        (SalemRate: the root-perturbation theorem, the two ladders as
+        sequences, the general rate theorem and the E_m instance) was
+        written directly on Lean 4.35.0-rc2 by an Anthropic Claude
+        Opus-class AI-assisted proof loop against lake build
+        (2026-11-27), as was the comparison surface. The rate constant
+        and the sign of Hironaka's identity were checked numerically
+        (mpmath, 60 to 150 digits; at m = 160 the scaled gap matches the
+        constant to 19 digits); those checks are not part of the proof.
       cost:
-        wall_time: "several sessions in late August 2026 for the proof modules; one session (2026-09-01) for the bridge, the comparison surface, and the audit resolution"
+        wall_time: "version 1: several sessions in late August 2026 for the proof modules, one session (2026-09-01) for the bridge, the comparison surface and the audit resolution; version 2: 2026-11-27, the port, the general rate module and the comparison surface, a few hours"
         spend_usd: "subscription-based"
         hardware: "local machine, with a remote container for the module builds"
       prompting_notes: >-
         Statements fixed by the author from the classical text first
         (Theorem IV and its two cases; the Salem-number definition of
-        p. 26), with the argument-principle-free route chosen up front
-        (explicit real phases and the intermediate value theorem for
-        the circle counts; a multiset squeeze for the trichotomy; the
-        Gauss step for the arithmetic); proofs iterated against the
-        compiler section by section.
+        p. 26), with the argument-principle-free route chosen up front;
+        for version 2, the three statements were fixed from the
+        classical dichotomy, Salem's Case 1 read with Hironaka's
+        identity, and its E_m instance, and proofs were iterated
+        against the compiler section by section.
     - method: "manual"
       models: []
       framework: "n/a"
@@ -622,6 +817,66 @@ fidelity:
     hypothesis is the Pisot number itself. The proviso is described
     throughout as the stronger generalized form, not as Boyd's.
 
+    Version 2. (j) THE PORT. Statements (1)-(3) are byte-identical to
+    version 1, docstrings included. The seven version-1 modules differ
+    from 887be76 only by the module-system header the registry
+    requires (module / public import / @[expose] public section); no
+    proof in them needed repair, and none of their docstrings was
+    edited. (The word "mirror" in them is their name for the reflected
+    polynomial z^p P(1/z), as in the declarations mirror_P and
+    mirror_Q; it is kept with the modules.) In the dichotomy module (SalemReciprocal), ported from the
+    author's development, three proof lines were repaired for the
+    toolchain (Polynomial.revAt is now built from revAtFun, so
+    coefficient computations use revAt_le / revAt_eq_self_of_lt instead
+    of unfolding revAt), one of them in quadratic_caveat, part of
+    compared statement (4); no statement changed. (k) THE DEFINITIONS.
+    Statement (6) uses two definitions made in Challenge.lean, in
+    Mathlib vocabulary, and repeated verbatim in Solution.lean: coxE m
+    (the polynomial X^(m-2)(X^3 - X - 1) + (X^3 + X^2 - 1) over Z) and
+    lambdaE m (the sSup of its real roots > 1). Statement (6) proves
+    that for m >= 10 lambdaE m is a root of coxE m, the only real root
+    > 1, lies in (1, rho) and is a Salem number, so the definitions
+    cannot be junk values where they are used. Below m = 10 the
+    definition is not used. Statements (1)-(5) use no definition made
+    here. (l) THE DICHOTOMY (4) is stated verbatim from the source
+    module, including the root hypothesis aeval lambda P = 0, which
+    records the root pattern and which the argument does not consume
+    (named _hroot). Reciprocal means P.reverse = P or P.reverse = -P,
+    spelled inline. The degree-2 caveat is the third conjunct of (4)
+    rather than a separate statement; it is the smallest member of the
+    family X^2 - aX + 1, a >= 3, all of which are reciprocal with a
+    Pisot root. Its first half is the reciprocity behind the clause
+    "1/tau is a conjugate" of the Salem spelling (c); the transfer to
+    that spelling is still not formalized. Its second half is the fact
+    that a Pisot polynomial of degree >= 3 is non-reciprocal, so Case
+    1's proviso can fail only in degree 2. (m) THE GENERAL RATE (5).
+    Hypotheses are exactly those of (2). The leading coefficient is
+    written with Mathlib's Polynomial.reverse and Polynomial.derivative
+    of the integer polynomial, mapped to R: c P*(alpha)/P'(alpha), with
+    P'(alpha) > 0 proved as the first conjunct. The rate law is stated
+    for EVERY real c and EVERY sequence of roots of X^n P + c P*
+    converging to alpha (root condition required only eventually), so
+    it applies to any choice of roots; the ladder conjuncts exhibit
+    such sequences for c = e and c = -e, both made of Salem numbers.
+    The coefficient carries the construction's own sign c (not -c),
+    and the limit has the sign of c P(1/alpha): for X^n P + c P*
+    the limit of (alpha - lambda_n) alpha^n is c P*(alpha)/P'(alpha),
+    so the minus construction t^n P - P* has
+    lambda_n - alpha ~ P*(alpha) alpha^(-n)/P'(alpha), Hironaka's
+    identity as printed. The index N is existential, not explicit. For
+    c = 0 (P*(alpha) != 0 under the nondegeneracy) the conclusion is (alpha - lambda_n)
+    alpha^n -> 0. (n) THE INSTANCE (6). It is stated along m -> infinity
+    in the E_m indexing, the polynomial degree being m + 1; the
+    exponent of X in coxE m is m - 2 with natural subtraction, and
+    m >= 10 throughout. Its rate is proved from (5) (the rate-law
+    conjunct at P = X^3 - X - 1, c = -1, along lambdaE (n + 2)), scaled
+    by rho^2; the error ratio follows from the limit by a shift. rho
+    enters only through rho^3 = rho + 1 for real rho, which determines
+    it (the cubic has one real root). (o) NO NUMERIC INPUT. The decimals
+    1.2672400139... and 0.7548776662... appear only in docstrings; the
+    compared limits are the closed forms (rho + 1)^2/(3 rho^2 - 1) and
+    rho^(-1).
+
 review:
   status: "self-assessed"
   reviewers:
@@ -658,6 +913,22 @@ review:
     external reviewer). The author's literature audit of 2026-08-26
     (page images of Salem 1963 pp. 26-31; Boyd 1978; Smyth 2015) is
     the source of the quotations.
+    Version 2: the port and the three new statements were built green
+    on Lean 4.35.0-rc2 / Mathlib 0653561; the axioms are re-elaborated
+    for all six compared declarations; and the Challenge and Solution
+    statements are checked term-identical, 6/6, with the two
+    definitions alpha-equal (BUILD.txt). A hostile mock referee pass
+    (AI-assisted, under the author's direction, 2026-11-27) blocked an
+    earlier staging of version 2; its findings were applied: two
+    elementary statements on the trace of rho^n were removed from the
+    comparison, the dichotomy was reframed as the classical fact
+    version 1 cited, the namespaces and module docstrings were cleaned,
+    the header counts and the attribution of (4) were corrected, and
+    Hironaka's P_1 is now described as a reading of her identity. An
+    outside prior-art audit (2026-11-27) supplied the Boyd-Mossinghoff
+    2005 and Oo 2026 leads and the page inspection of Salem 1963
+    pp. 30-31; the general rate theorem (5) follows its route.
+    Status remains self-assessed (no external reviewer).
 
 alignment:
   namespace: "SalemTheorem"
@@ -710,12 +981,70 @@ alignment:
         integer degeneracies excluded directly (no integer in
         (r - 1, r); the trace displacement -eps/(tau^m + tau^{-m}) is
         nonzero of absolute value < 1/2).
+    - source: "Classical: Smyth 2015, Lemma 1, after Salem 1963, p. 26 (a circle root forces reciprocity); Hironaka 2006, Section 3.3; McKee-Smyth 2012, Lemma 6.2 (a reciprocal Pisot number is a reciprocal quadratic)"
+      lean: "SalemTheorem.pisot_salem_dichotomy"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        For P monic in Z[X], irreducible over Q, natDegree >= 3, with a
+        real root lambda > 1 and every other complex root of norm <= 1:
+        (P.reverse = P or P.reverse = -P) iff some root has norm 1, and
+        the negation iff every other root has norm < 1. The third
+        conjunct is the caveat X^2 - 3X + 1 (reciprocal, root
+        (3 + sqrt 5)/2 > 1 with inverse (3 - sqrt 5)/2 in (0, 1), no root
+        on the circle), the smallest member of X^2 - aX + 1, a >= 3.
+        Transferred from SalemReciprocal.
+    - source: "Salem 1963, p. 30, Case 1 (the construction); Hironaka 2006, proof of Theorem 13, p. 507 (the identity, read with P_1 the cofactor P/(X - alpha); exact for t^n P - P*, a factor -1 for t^n P + P*); Boyd-Mossinghoff 2005, p. 412 (geometric convergence; the leading-term asymptotic at x^3 - x - 1, coefficient as retrieved lacking |f*(rho)|). The kernel proof of the passage to the limit: this entry (the asymptotic is stated at x^3 - x - 1 by Boyd-Mossinghoff 2005, p. 412)."
+      lean: "SalemTheorem.salem_rate"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        Hypotheses of (2) inline. Conclusion: 0 < P'(alpha); for all
+        real c and lam : N -> R with lam -> alpha and, eventually,
+        lam n ^ n * P(lam n) + c * P.reverse(lam n) = 0,
+        (alpha - lam n) alpha^n -> c P.reverse(alpha)/P'(alpha); and a
+        sign e = ±1 with 0 < e P(1/alpha), 0 < e P.reverse(alpha), an
+        index N >= 2 and sequences lamB, lamA such that for n >= N, lamB n
+        is a Salem number (inline spelling), a root of
+        X^n P + C e * P.reverse, below alpha, increasing, and lamA n is a
+        Salem number, a root of X^n P - C e * P.reverse, above alpha,
+        decreasing; both tend to alpha; and the two scaled gaps tend to
+        e P.reverse(alpha)/P'(alpha) and -e P.reverse(alpha)/P'(alpha).
+        Proof: P = (X - alpha) G with G(alpha) = P'(alpha) > 0; the root
+        equation gives (alpha - lam n) lam n^n G(lam n) = c P*(lam n);
+        eventually lam n > a = (1 + alpha)/2, so
+        |alpha - lam n| <= K a^(-n), n |alpha - lam n| -> 0,
+        n log(alpha/lam n) -> 0, (alpha/lam n)^n -> 1, and the limit
+        follows. The ladders are version 1's (PdtPisotLadder,
+        PdtSalemEndgame) with the finiteness discharge and the
+        certificates applied for every n >= N.
+    - source: "Gross-Hironaka-McMullen 2009, Cor. 4.3 (coxE m = (X - 1) E_m); McMullen 2002, Theorem 7.4 (the limit from below); the identity: Hironaka 2006, p. 507. The explicit constant: not located as a displayed formula in the classical sources checked; it is the coefficient of the Boyd-Mossinghoff 2005 p. 412 asymptotic for the companion branch (retrieved display lacks a factor rho^4), and Oo 2026 tabulates consistent values; priority not claimed."
+      lean: "SalemTheorem.rate_law"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        For real rho with rho^3 = rho + 1: for every m >= 10, lambdaE m
+        is a root of coxE m, lambdaE m < rho, every real y > 1 with
+        aeval y (coxE m) = 0 equals lambdaE m, and lambdaE m is a Salem
+        number (the inline spelling of (1)-(3)); Tendsto
+        (fun m => (rho - lambdaE m) * rho^m) atTop
+        (nhds ((rho + 1)^2/(3 rho^2 - 1))); and Tendsto
+        (fun m => (rho - lambdaE (m + 1))/(rho - lambdaE m)) atTop
+        (nhds rho^(-1)). Proof: lambdaE (k + 10) is the ladder root mu_k
+        of PdtSalemFamily (both are the largest root in (1, rho)); the
+        rate is the rate-law conjunct of salem_rate at P = X^3 - X - 1,
+        c = -1 (P.reverse = -(X^3 + X^2 - 1), so the limit is
+        (rho^3 + rho^2 - 1)/(3 rho^2 - 1) = (rho^2 + rho)/(3 rho^2 - 1)
+        along n = m - 2), times rho^2; uniqueness is the minus-family
+        trichotomy of PdtSalemMinus (every root unimodular, lambda or
+        1/lambda); the Salem property is the minus-family certificate of
+        version 1 at the plastic pattern data.
 
 acknowledgements: >-
   Built on Mathlib and the Lean 4 toolchain — with particular thanks
   to the authors of Mathlib's minimal-polynomial, separability, and
   splitting developments, consumed here as the arithmetic
-  infrastructure, and of the complex-argument and intermediate-value
-  API behind the circle counts; thanks to the leanprover community.
-  Developed with AI assistance (Anthropic Claude, in Claude Code)
-  under the author's direction.
+  infrastructure, and of the complex-argument, intermediate-value and
+  filter-limit API behind the circle counts and the rate; thanks to the
+  leanprover community. Developed with AI assistance (Anthropic Claude,
+  in Claude Code) under the author's direction.

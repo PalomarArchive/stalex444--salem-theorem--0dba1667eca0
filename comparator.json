@@ -4,7 +4,10 @@
  "theorem_names": [
   "SalemTheorem.salem_theorem",
   "SalemTheorem.salem_construction_two_sided",
-  "SalemTheorem.salem_quadratic_unit"
+  "SalemTheorem.salem_quadratic_unit",
+  "SalemTheorem.pisot_salem_dichotomy",
+  "SalemTheorem.salem_rate",
+  "SalemTheorem.rate_law"
  ],
  "permitted_axioms": [
   "propext",

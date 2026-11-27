@@ -1,9 +1,11 @@
-import Mathlib
-import PdtSalemCircle
-import PdtSalemArith
-import PdtSalemMinus
-import PdtSalemEndgame
+module
+public import Mathlib
+public import PdtSalemCircle
+public import PdtSalemArith
+public import PdtSalemMinus
+public import PdtSalemEndgame
 
+@[expose] public section
 /-!
 # PdtSalemQuadUnit — the reciprocal-quadratic case and the pattern-form theorem
 
